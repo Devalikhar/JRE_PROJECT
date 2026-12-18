@@ -1,0 +1,43 @@
+/* SweetAlert2 should appear above all website elements */
+.swal2-container {
+  z-index: 20000 !important;
+}
+
+/* Main popup */
+
+.jre-popup {
+  width: 380px !important;
+  max-width: calc(100% - 30px) !important;
+  padding: 30px 25px !important;
+  border-radius: 14px !important;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18) !important;
+}
+
+.jre-popup-title {
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  color: #172337 !important;
+  margin-top: 15px !important;
+}
+
+.jre-popup-text {
+  font-size: 14px !important;
+  color: #64748b !important;
+  line-height: 1.6 !important;
+}
+
+.jre-popup-progress {
+  background: #2563eb !important;
+}
+
+@media (max-width: 480px) {
+  .jre-popup {
+    width: 90% !important;
+    padding: 25px 18px !important;
+  }
+
+  .jre-popup-title {
+    font-size: 18px !important;
+  }
+}

@@ -1,0 +1,40 @@
+/* JRE Center Notification */
+
+.jre-toast {
+  width: 380px;
+  min-height: 75px;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  font-family: inherit;
+}
+
+.jre-toast-body {
+  font-size: 14px;
+  font-weight: 500;
+  color: #172337;
+}
+
+/* Success */
+.Toastify__toast--success {
+  border-left: 5px solid #16a34a;
+}
+
+/* Error */
+.Toastify__toast--error {
+  border-left: 5px solid #dc2626;
+}
+
+/* Warning */
+.Toastify__toast--warning {
+  border-left: 5px solid #f59e0b;
+}
+
+/* Info */
+.Toastify__toast--info {
+  border-left: 5px solid #2563eb;
+}
+
+
+
+

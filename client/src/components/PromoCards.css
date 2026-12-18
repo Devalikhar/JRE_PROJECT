@@ -1,0 +1,101 @@
+.promo-section {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.promo-heading {
+  margin-bottom: 22px;
+}
+
+.promo-heading h2 {
+  font-size: 26px;
+  color: #222;
+}
+
+.promo-heading p {
+  color: #777;
+  margin-top: 5px;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.promo-card {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.promo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.promo-card:hover img {
+  transform: scale(1.08);
+}
+
+.promo-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: white;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.1)
+  );
+}
+
+.promo-overlay h3 {
+  font-size: 21px;
+  max-width: 220px;
+  margin-bottom: 10px;
+}
+
+.promo-overlay p {
+  font-size: 13px;
+  max-width: 220px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.promo-btn {
+  background: #ffcc00;
+  color: #111;
+  padding: 10px 18px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.promo-btn:hover {
+  background: white;
+}
+
+@media (max-width: 850px) {
+  .promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+

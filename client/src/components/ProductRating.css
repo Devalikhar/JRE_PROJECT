@@ -1,0 +1,32 @@
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+.rating-number {
+  font-weight: 600;
+  color: #333;
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.product-rating small {
+  color: #666;
+  font-size: 12px;
+}
+
+.no-rating {
+  color: #888;
+}
+
+.no-rating span {
+  color: #f5a623;
+  letter-spacing: 1px;
+}

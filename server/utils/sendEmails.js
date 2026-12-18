@@ -1,0 +1,71 @@
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  host: "smtp.gmail.com",
+  port: 587,
+  secure: false,
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
+
+// EXISTING OTP EMAIL
+const sendOTPEmail = async (email, otp, purpose) => {
+  const subject =
+    purpose === "signup"
+      ? "Verify Your JRE Account"
+      : "Your JRE Login OTP";
+
+  await transporter.sendMail({
+    from: `"Jaanta Raja Enterprises" <${process.env.EMAIL_USER}>`,
+    to: email,
+    subject,
+    html: `
+      <div style="font-family: Arial; padding: 20px;">
+        <h2>Jaanta Raja Enterprises</h2>
+        <p>Your OTP verification code is:</p>
+        <h1 style="letter-spacing: 8px; color: #2563eb;">
+          ${otp}
+        </h1>
+        <p>This OTP expires in 5 minutes.</p>
+        <p>Do not share this OTP with anyone.</p>
+      </div>
+    `,
+  });
+};
+
+// NEW ADMIN CREDENTIAL EMAIL
+const sendAdminCredentials = async (email, name, temporaryPassword) => {
+  await transporter.sendMail({
+    from: `"Jaanta Raja Enterprises" <${process.env.EMAIL_USER}>`,
+    to: email,
+    subject: "Your JRE Admin Account Has Been Created",
+    html: `
+      <div style="font-family: Arial; padding: 20px;">
+        <h2>Welcome to Jaanta Raja Enterprises</h2>
+
+        <p>Hello ${name},</p>
+
+        <p>Your Admin account has been created by the Superadmin.</p>
+
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Temporary Password:</strong> ${temporaryPassword}</p>
+
+        <p>Please log in using these credentials.</p>
+
+        <p><strong>Important:</strong> You must change your temporary
+        password after your first login.</p>
+
+        <p>Do not share your login credentials with anyone.</p>
+
+        <p>Regards,<br/>JRE Team</p>
+      </div>
+    `,
+  });
+};
+
+module.exports = {
+  sendOTPEmail,
+  sendAdminCredentials,
+};

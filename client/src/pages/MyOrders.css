@@ -1,0 +1,281 @@
+
+.my-orders-page {
+  min-height: 70vh;
+  padding: 40px 5%;
+  background: #f7f8fa;
+  font-family: Arial, sans-serif;
+}
+
+.my-orders-heading {
+  margin-bottom: 25px;
+}
+
+.my-orders-heading h1 {
+  font-size: 28px;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.my-orders-heading p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* Table container */
+
+.orders-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+/* Table */
+
+.my-orders-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+.my-orders-table thead {
+  background: #f1f3f6;
+
+}
+
+.my-orders-table th {
+  padding: 16px 14px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.my-orders-table td {
+  padding: 16px 14px;
+  vertical-align: top;
+  font-size: 14px;
+  color: #444;
+  border-bottom: 1px solid #eee;
+}
+
+.my-orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.my-orders-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.order-number {
+  font-weight: 600;
+  color: #333 !important;
+  white-space: nowrap;
+}
+
+.order-total {
+  font-weight: 700;
+  color: #222 !important;
+  white-space: nowrap;
+}
+
+/* Products */
+
+.table-products {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 220px;
+}
+
+.table-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-product img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  background: #f7f7f7;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.table-product strong {
+  display: block;
+  color: #222;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.table-product p {
+  font-size: 12px;
+  color: #777;
+  margin: 3px 0;
+}
+
+/* Payment */
+
+.payment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.payment-info strong {
+  color: #333;
+  font-size: 13px;
+}
+
+.payment-info span {
+  font-size: 12px;
+  color: #777;
+}
+
+/* Order status */
+
+.order-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eee;
+  color: #555;
+}
+
+.order-status.delivered {
+  background: #e5f6ec;
+  color: #218647;
+}
+
+.order-status.pending {
+  background: #fff3df;
+  color: #b7791f;
+}
+
+.order-status.processing {
+  background: #e8f1ff;
+  color: #2463b5;
+}
+
+.order-status.shipped {
+  background: #eee8ff;
+  color: #6c45bd;
+}
+
+.order-status.cancelled {
+  background: #fde8e8;
+  color: #c0392b;
+}
+
+/* Address */
+
+.delivery-address {
+  min-width: 170px;
+  max-width: 220px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* Empty orders */
+
+.empty-orders {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-orders h1 {
+  margin-bottom: 30px;
+}
+
+.empty-orders h2 {
+  margin-bottom: 10px;
+}
+
+.empty-orders p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.empty-orders button,
+.my-orders-page button {
+  padding: 12px 22px;
+  background: #263c80;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.empty-orders button:hover,
+.my-orders-page button:hover {
+  background: #1c2f69;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .my-orders-page {
+    padding: 25px 15px;
+  }
+
+  .my-orders-heading h1 {
+    font-size: 24px;
+  }
+
+  .orders-table-container {
+    border-radius: 8px;
+  }
+
+  .my-orders-table th,
+  .my-orders-table td {
+    padding: 12px;
+  }
+}
+
+
+
+
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.pagination-buttons button {
+  padding: 9px 18px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #263c80;
+
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+.pagination-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-buttons span {
+  font-size: 14px;
+  font-weight: 600;
+}

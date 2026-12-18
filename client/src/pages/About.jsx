@@ -1,0 +1,6 @@
+import { Target, Handshake, Award } from "lucide-react";
+export default function About() {
+  return <main className="page container"><div className="page-heading"><span className="eyebrow">WHO WE ARE</span><h1>About Jaanta Raja Enterprises</h1><p>Focused on helping customers source products for their business and institutional needs.</p></div>
+    <div className="about-panel"><div><h2>Our approach</h2><p>Jaanta Raja Enterprises aims to make product discovery and enquiry simple. We bring product information together so customers can identify suitable options and connect with our team for details.</p><p>Use this page to add your verified company history, experience, registrations, service areas and business strengths.</p></div><div className="about-values"><div><Target/><b>Customer needs</b><small>Understand the requirement first.</small></div><div><Handshake/><b>Reliable coordination</b><small>Clear communication through the enquiry process.</small></div><div><Award/><b>Quality focus</b><small>Share verified product specifications.</small></div></div></div>
+  </main>;
+}

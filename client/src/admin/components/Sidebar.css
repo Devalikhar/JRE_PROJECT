@@ -1,0 +1,215 @@
+
+/* ==========================
+   SIDEBAR COLLAPSE
+========================== */
+
+.admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  transition: width 0.3s ease, min-width 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Collapsed Sidebar */
+
+/* .admin-sidebar.sidebar-collapsed {
+  width: 76px;
+  min-width: 76px;
+} */
+.admin-layout.sidebar-collapsed .admin-sidebar {
+  width: 76px;
+  min-width: 76px;
+} 
+
+/* Brand */
+
+.sidebar-brand {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding:25px 20px;
+  gap: 20px;  
+}
+
+.sidebar-brand-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar-brand-text h2 {
+  margin: 0;
+}
+
+.sidebar-brand-text span {
+  white-space: nowrap;
+
+}
+
+/* Toggle Button */
+
+.sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+}
+
+/* Collapsed Brand */
+
+.admin-layout.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.admin-layout.sidebar-collapsed .sidebar-brand-text,
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .menu-label {
+  display: none;
+}
+
+/* Navigation */
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+}
+
+.sidebar-collapsed .sidebar-link {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Brand Icon */
+
+.sidebar-collapsed .brand-icon {
+  margin: 0 auto;
+}
+
+/* Mobile */
+
+.sidebar-close {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 250px;
+    min-width: 250px;
+  }
+
+  .admin-sidebar.sidebar-collapsed {
+    width: 250px;
+    min-width: 250px;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-sidebar.sidebar-collapsed
+  .sidebar-brand-text,
+  .admin-sidebar.sidebar-collapsed
+  .sidebar-label,
+  .admin-sidebar.sidebar-collapsed
+  .menu-label {
+    display: block;
+  }
+
+  .admin-sidebar.sidebar-collapsed .sidebar-link {
+    justify-content: flex-start;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  transition: width 0.3s ease;
+}
+
+
+
+@media (max-width: 768px) {
+  .admin-layout.sidebar-collapsed .admin-sidebar {
+    width: 250px;
+    min-width: 250px;
+  }
+
+  .admin-layout.sidebar-collapsed .sidebar-brand-text,
+  .admin-layout.sidebar-collapsed .sidebar-label,
+  .admin-layout.sidebar-collapsed .menu-label {
+    display: block;
+  }
+
+  .admin-layout.sidebar-collapsed .sidebar-link {
+    justify-content: flex-start;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+}
+
+
+
+
+
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 255px);
+  margin-left: 255px;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+.admin-layout.sidebar-collapsed .admin-main {
+  width: calc(100% - 76px);
+  margin-left: 76px;
+}
+
+@media (max-width: 768px) {
+  .admin-main,
+  .admin-layout.sidebar-collapsed .admin-main {
+    width: 100%;
+    margin-left: 0;
+  }
+}

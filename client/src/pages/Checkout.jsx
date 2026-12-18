@@ -1,0 +1,328 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "./Checkout.css";
+import { getItems, setItems } from "../utils/store";
+import Products from "./Products";
+
+export default function Checkout() {
+  const navigate = useNavigate();
+
+
+  const user = JSON.parse(
+  localStorage.getItem("user") || "null"
+);
+
+const userId = user?._id || user?.id;
+
+const checkoutKey = userId
+  ? `checkoutItems_${userId}`
+  : "checkoutItems_guest";
+
+const products = JSON.parse(
+  localStorage.getItem(checkoutKey) || "[]"
+);
+
+  // Customer information state
+  const [customer, setCustomer] = useState({
+    name: user?.name || "",
+    email: user?.email || "",
+    phone: user?.phone || "",
+  });
+
+  const [address, setAddress] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  // Handle customer input changes
+  const handleCustomerChange = (e) => {
+    const { name, value } = e.target;
+
+    setCustomer((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // Get only one image URL
+  const getProductImage = (item) => {
+    const image = item.imageUrl || item.image;
+
+    if (Array.isArray(image)) {
+      return image[0] || "/placeholder.png";
+    }
+
+    return image || "/placeholder.png";
+  };
+
+  const total = products.reduce(
+    (sum, item) =>
+      sum + Number(item.price || 0) *
+      Number(item.quantity || 1),
+    0
+  );
+
+  const handlePlaceOrder = async (e) => {
+    e.preventDefault();
+
+    if (!user) {
+      alert("Please login before placing an order.");
+      navigate("/login");
+      return;
+    }
+
+    if (!customer.name.trim() ||
+        !customer.email.trim() ||
+        !customer.phone.trim()) {
+      alert("Please fill all customer information.");
+      return;
+    }
+
+    if (!address.trim()) {
+      alert("Please enter your delivery address.");
+      return;
+    }
+
+    if (products.length === 0) {
+      alert("No products selected for checkout.");
+      navigate("/cart");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+       const token = localStorage.getItem("token");
+
+    if (!token) {
+    alert("Your session has expired. Please login again.");
+    navigate("/login");
+    return;
+    }
+
+      const orderData = {
+        customer: {
+          name: customer.name,
+          email: customer.email,
+          phone: customer.phone,
+          address,
+        },
+
+        items: products.map((item) => ({
+          productId: item._id || item.id,
+          name: item.name || item.title,
+          price: Number(item.price || 0),
+          quantity: Number(item.quantity || 1),
+          image: getProductImage(item),
+        })),
+
+        totalAmount: total,
+      };
+
+      // const token = localStorage.getItem("token");
+console.log("CHECKOUT ITEMS:", Products);
+console.log("ORDER DATA:", orderData);
+const response = await fetch(
+  "http://localhost:3000/api/orders",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(orderData),
+  }
+);
+
+console.log("Products value:", products);
+console.log("Is products an array:", Array.isArray(products));
+console.log("Order items:", orderData.items);
+console.log("First order item:", orderData.items[0]);
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Failed to place order"
+        );
+      }
+
+      const cart = getItems("cart");
+
+const purchasedIds = products.map((item) =>
+  String(item._id || item.id)
+);
+
+const updatedCart = cart.filter(
+  (item) =>
+    !purchasedIds.includes(
+      String(item._id || item.id)
+    )
+);
+
+setItems("cart", updatedCart);
+
+      localStorage.removeItem(checkoutKey);
+      
+      alert("Order placed successfully!");
+
+      navigate("/");
+    } 
+catch (error) {
+      alert(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (products.length === 0) {
+    return (
+      <div className="page container">
+        <h2>No products selected</h2>
+        <button onClick={() => navigate("/products")}>
+          Continue Shopping
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="checkout-page">
+
+      <div className="checkout-heading">
+        <div>
+          <h1>Checkout</h1>
+          <p>
+            Enter your delivery details to complete your order.
+          </p>
+        </div>
+      </div>
+
+      <form
+        className="checkout-form"
+        onSubmit={handlePlaceOrder}
+      >
+
+        <div className="checkout-section-title">
+          <h3>Customer Information</h3>
+        </div>
+
+        <div className="checkout-grid">
+
+          <div className="checkout-field">
+            <label>Full Name</label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your full name"
+              value={customer.name}
+              onChange={handleCustomerChange}
+              required
+            />
+          </div>
+
+          <div className="checkout-field">
+            <label>Email Address</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={customer.email}
+              onChange={handleCustomerChange}
+              required
+            />
+          </div>
+
+          <div className="checkout-field">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Enter your phone number"
+              value={customer.phone}
+              onChange={handleCustomerChange}
+              required
+            />
+          </div>
+
+          <div className="checkout-field full-width">
+            <label>
+              Delivery Address <span>*</span>
+            </label>
+
+            <textarea
+              placeholder="Enter your complete delivery address..."
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              rows="3"
+              required
+            />
+          </div>
+
+        </div>
+
+        <div className="checkout-section-title order-title">
+          <h3>Order Summary</h3>
+        </div>
+
+        <div className="checkout-products">
+
+          {products.map((item) => (
+            <div
+              className="checkout-product"
+              key={item._id || item.id}
+            >
+              <div className="checkout-product-image">
+                <img
+                  src={getProductImage(item)}
+                  alt={item.name || item.title}
+                />
+              </div>
+
+              <div className="checkout-product-info">
+                <h4>{item.name || item.title}</h4>
+                <p>
+                  Quantity: {item.quantity || 1}
+                </p>
+              </div>
+
+              <strong className="checkout-product-price">
+                ₹{(
+                  Number(item.price || 0) *
+                  Number(item.quantity || 1)
+                ).toLocaleString("en-IN")}
+              </strong>
+            </div>
+          ))}
+
+        </div>
+
+        <div className="checkout-total">
+          <span>Total Amount</span>
+          <strong>
+            ₹{total.toLocaleString("en-IN")}
+          </strong>
+        </div>
+
+        <div className="checkout-payment">
+          <div>
+            <strong>Payment Method</strong>
+            <p>Cash on Delivery</p>
+          </div>
+          <span className="cod-label">COD</span>
+        </div>
+
+        <div className="checkout-actions">
+          <button
+            type="submit"
+            className="checkout-submit"
+            disabled={loading}
+          >
+            {loading
+              ? "Placing Order..."
+              : "Place Order"}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  );
+}

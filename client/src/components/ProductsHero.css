@@ -1,0 +1,252 @@
+
+.products-carousel {
+  position: relative;
+  width: calc(100% - 40px);
+  height: 360px;
+  margin: 20px auto 30px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #102f50, #22658b);
+  color: white;
+}
+
+.products-carousel-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 8%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.products-carousel-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.products-carousel-content {
+  flex: 1;
+  max-width: 550px;
+}
+
+.products-carousel-tag {
+  display: inline-block;
+  background: #ffcc00;
+  color: #172b40;
+  padding: 8px 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.products-carousel-content h1 {
+  font-size: clamp(30px, 4vw, 45px);
+  margin: 18px 0 8px;
+  font-weight: 800;
+}
+
+.products-carousel-content h2 {
+  color: #ffdc00;
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.products-carousel-content p {
+  color: #e0eaf2;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 450px;
+}
+
+.products-carousel-offer {
+  display: block;
+  margin: 15px 0;
+  color: #ffdc00;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.products-carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #ffcc00;
+  color: #172b40;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  margin-top: 8px;
+  transition: 0.3s;
+}
+
+.products-carousel-btn:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.products-carousel-image {
+  flex: 0 0 38%;
+  height: 260px;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.products-carousel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.products-carousel-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 35, 80, 0.85);
+  color: white;
+  cursor: pointer;
+}
+
+.products-carousel-prev {
+  left: 12px;
+}
+
+.products-carousel-next {
+  right: 12px;
+}
+
+.products-carousel-arrow:hover {
+  background: #ffcc00;
+  color: #172b40;
+}
+
+.products-carousel-dots {
+  position: absolute;
+  z-index: 4;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+}
+
+.products-carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+}
+
+.products-carousel-dot.active {
+  width: 25px;
+  background: #ffcc00;
+}
+
+@media (max-width: 768px) {
+  .products-carousel {
+    height: 320px;
+    width: calc(100% - 28px);
+  }
+
+  .products-carousel-slide {
+    padding: 25px 7%;
+    gap: 15px;
+  }
+
+  .products-carousel-image {
+    flex-basis: 35%;
+    height: 210px;
+  }
+
+  .products-carousel-content h1 {
+    font-size: 29px;
+  }
+
+  .products-carousel-content h2 {
+    font-size: 19px;
+  }
+
+  .products-carousel-content p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 550px) {
+  .products-carousel {
+    width: calc(100% - 20px);
+    height: 370px;
+  }
+
+  .products-carousel-slide {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 20px 40px;
+    text-align: center;
+  }
+
+  .products-carousel-image {
+    flex: none;
+    width: 75%;
+    height: 120px;
+  }
+
+  .products-carousel-content {
+    flex: none;
+    width: 100%;
+  }
+
+  .products-carousel-content h1 {
+    font-size: 25px;
+    margin: 10px 0 5px;
+  }
+
+  .products-carousel-content h2 {
+    font-size: 17px;
+  }
+
+  .products-carousel-content p {
+    font-size: 12px;
+    margin: 7px auto;
+  }
+
+  .products-carousel-offer {
+    margin: 8px 0;
+    font-size: 11px;
+  }
+
+  .products-carousel-btn {
+    padding: 10px 10px;
+    font-size: 11px;
+    display: none;
+  }
+
+  .products-carousel-prev {
+    left: 5px;
+  }
+
+  .products-carousel-next {
+    right: 5px;
+  }
+}
