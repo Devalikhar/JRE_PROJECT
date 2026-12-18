@@ -137,7 +137,7 @@ const handleImageUpload = async (fileList) => {
       setLoading(true);
 
       const response = await fetch(
-        "https://jre-project.onrender.com/api/products",
+        "import.meta.env.VITE_API_URL/api/products",
         {
           method: "POST",
 

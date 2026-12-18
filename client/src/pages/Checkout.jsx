@@ -121,7 +121,7 @@ const products = JSON.parse(
 console.log("CHECKOUT ITEMS:", Products);
 console.log("ORDER DATA:", orderData);
 const response = await fetch(
-  "https://jre-project.onrender.com/api/orders",
+  "import.meta.env.VITE_API_URL/api/orders",
   {
     method: "POST",
     headers: {

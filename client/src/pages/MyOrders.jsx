@@ -32,7 +32,7 @@ export default function MyOrders() {
       }
 
       const response = await fetch(
-        `https://jre-project.onrender.com/api/orders/my-orders?page=${currentPage}&limit=5`,
+        `import.meta.env.VITE_API_URL/api/orders/my-orders?page=${currentPage}&limit=5`,
         {
           method: "GET",
           headers: {

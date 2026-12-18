@@ -40,7 +40,7 @@ function Products() {
         setError("");
 
         const response = await fetch(
-          "https://jre-project.onrender.com/api/products"
+          "import.meta.env.VITE_API_URL/api/products"
         );
 
         const data = await response.json();

@@ -45,7 +45,7 @@ export default function Profile() {
 
       try {
         const response = await fetch(
-          "https://jre-project.onrender.com/api/auth/profile",
+          "import.meta.env.VITE_API_URL/api/auth/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -107,7 +107,7 @@ export default function Profile() {
       setSaving(true);
 
       const response = await fetch(
-        "https://jre-project.onrender.com/api/auth/profile",
+        "import.meta.env.VITE_API_URL/api/auth/profile",
         {
           method: "PUT",
           headers: {
