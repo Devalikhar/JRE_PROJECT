@@ -23,7 +23,7 @@ export default function CategorySections() {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "http://localhost:3000/api/products"
+          "https://jre-project.onrender.com/api/products"
         );
 
         const data = await response.json();

@@ -26,7 +26,7 @@ export default function ManageProducts() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://localhost:3000/api/products");
+      const response = await fetch("https://jre-project.onrender.com/api/products");
       const data = await response.json();
 
       if (!response.ok) {
@@ -52,7 +52,7 @@ export default function ManageProducts() {
     }
 
     const response = await fetch(
-      "http://localhost:3000/api/orders/my-orders",
+      "https://jre-project.onrender.com/api/orders/my-orders",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -135,7 +135,7 @@ const outOfStockProducts = products.filter(
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:3000/api/products/${id}`,
+        `https://jre-project.onrender.com/api/products/${id}`,
         {
           method: "DELETE",
           headers: {

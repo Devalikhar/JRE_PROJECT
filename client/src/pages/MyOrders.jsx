@@ -32,7 +32,7 @@ export default function MyOrders() {
       }
 
       const response = await fetch(
-        `http://localhost:3000/api/orders/my-orders?page=${currentPage}&limit=5`,
+        `https://jre-project.onrender.com/api/orders/my-orders?page=${currentPage}&limit=5`,
         {
           method: "GET",
           headers: {

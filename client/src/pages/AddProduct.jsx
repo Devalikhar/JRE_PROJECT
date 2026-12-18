@@ -137,7 +137,7 @@ const handleImageUpload = async (fileList) => {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:3000/api/products",
+        "https://jre-project.onrender.com/api/products",
         {
           method: "POST",
 

@@ -26,7 +26,7 @@ export default function EditProduct() {
     const fetchProduct = async () => {
       try {
         const response = await fetch(
-          `http://localhost:3000/api/products/${id}`
+          `https://jre-project.onrender.com/api/products/${id}`
         );
 
         const data = await response.json();
@@ -83,7 +83,7 @@ export default function EditProduct() {
       setSaving(true);
 
       const response = await fetch(
-        `http://localhost:3000/api/products/${id}`,
+        `https://jre-project.onrender.com/api/products/${id}`,
         {
           method: "PUT",
           headers: {

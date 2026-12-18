@@ -47,7 +47,7 @@ useEffect(() => {
 
       // Fetch admin-added products
       const allResponse = await fetch(
-        "http://localhost:3000/api/products"
+        "https://jre-project.onrender.com/api/products"
       );
 
       const allData = await allResponse.json();
@@ -70,7 +70,7 @@ useEffect(() => {
       } else {
         // Product is from MongoDB
         const productResponse = await fetch(
-          `http://localhost:3000/api/products/${id}`
+          `https://jre-project.onrender.com/api/products/${id}`
         );
 
         const productData = await productResponse.json();

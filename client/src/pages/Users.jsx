@@ -30,7 +30,7 @@ export default function Users() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:3000/api/users",
+        "https://jre-project.onrender.com/api/users",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -105,7 +105,7 @@ export default function Users() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/users/${user._id}/${action}`,
+        `https://jre-project.onrender.com/api/users/${user._id}/${action}`,
         {
           method: "PATCH",
           headers: {
@@ -134,7 +134,7 @@ export default function Users() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/users/${user._id}`,
+        `https://jre-project.onrender.com/api/users/${user._id}`,
         {
           method: "DELETE",
           headers: {

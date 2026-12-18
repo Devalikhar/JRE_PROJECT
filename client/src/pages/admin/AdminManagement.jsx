@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import "./AdminManagement.css";
 
-const API = "http://localhost:3000/api/admins";
+const API = "http//https://jre-project.onrender.com/api/admins";
 
 const roles = [
   { value: "product_manager", label: "Product Manager" },

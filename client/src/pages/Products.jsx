@@ -40,7 +40,7 @@ function Products() {
         setError("");
 
         const response = await fetch(
-          "http://localhost:3000/api/products"
+          "https://jre-project.onrender.com/api/products"
         );
 
         const data = await response.json();

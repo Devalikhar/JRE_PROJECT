@@ -21,7 +21,7 @@ export default function ManageAdmins() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:3000/api/users/admins",
+                "https://jre-project.onrender.com/api/users/admins",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -60,7 +60,7 @@ export default function ManageAdmins() {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/api/users/create-admin",
+                "https://jre-project.onrender.com/api/users/create-admin",
                 {
                     method: "POST",
                     headers: {

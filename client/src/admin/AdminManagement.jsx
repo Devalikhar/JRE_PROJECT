@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./AdminManagement.css";
 
-const API_URL = "http://localhost:3000/api/users";
+const API_URL = "https://jre-project.onrender.com/api/users";
 
 export default function AdminManagement() {
   const [admins, setAdmins] = useState([]);

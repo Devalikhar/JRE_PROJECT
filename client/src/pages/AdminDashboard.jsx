@@ -48,7 +48,7 @@ export default function AdminDashboard() {
         const fetchStats = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:3000/api/admin/dashboard-stats",
+                    "https://jre-project.onrender.com/api/admin/dashboard-stats",
                     {
                         headers: {
                             Authorization: `Bearer ${token}`

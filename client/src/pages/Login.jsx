@@ -38,7 +38,7 @@ export default function Login() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:3000/api/auth/login",
+        "https://jre-project.onrender.com/api/auth/login",
         {
           method: "POST",
           headers: {
@@ -97,7 +97,7 @@ export default function Login() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:3000/api/auth/verify-otp",
+        "https://jre-project.onrender.com/api/auth/verify-otp",
         {
           method: "POST",
           headers: {

@@ -28,7 +28,7 @@ const ordersPerPage = 5;
     setLoading(true);
 
     const response = await fetch(
-      "http://localhost:3000/api/orders",
+      "https://jre-project.onrender.com/api/orders",
       {
         headers: {
           Authorization: `Bearer ${getToken()}`,
@@ -93,7 +93,7 @@ const cancelledOrders = orders.filter(
   const updateStatus = async (id, status) => {
     try {
       const response = await fetch(
-        `http://localhost:3000/api/orders/${id}/status`,
+        `https://jre-project.onrender.com/api/orders/${id}/status`,
         {
           method: "PUT",
           headers: {
@@ -130,7 +130,7 @@ const cancelledOrders = orders.filter(
 
   try {
     const response = await fetch(
-      `http://localhost:3000/api/orders/${id}`,
+      `https://jre-project.onrender.com/api/orders/${id}`,
       {
         method: "DELETE",
         headers: {

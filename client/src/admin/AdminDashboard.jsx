@@ -39,7 +39,7 @@ import {
 
 import "./AdminDashboard.css";
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://jre-project.onrender.com/api";
 
 const getArray = (data) => {
   if (Array.isArray(data)) return data;

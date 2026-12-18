@@ -121,7 +121,7 @@ const products = JSON.parse(
 console.log("CHECKOUT ITEMS:", Products);
 console.log("ORDER DATA:", orderData);
 const response = await fetch(
-  "http://localhost:3000/api/orders",
+  "https://jre-project.onrender.com/api/orders",
   {
     method: "POST",
     headers: {

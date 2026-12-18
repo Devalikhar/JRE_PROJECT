@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import "./ForgotPassword.css";
 import { toast } from "react-toastify";
 
-const API = "http://localhost:3000/api/auth";
+const API = "https://jre-project.onrender.com/api/auth";
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
