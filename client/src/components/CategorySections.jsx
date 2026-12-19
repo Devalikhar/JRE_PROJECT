@@ -29,11 +29,11 @@ export default function CategorySections() {
         const data = await response.json();
         console.log("Admin products:", data.products);
 
-data.products?.forEach((product) => {
-  console.log("Product:", product.name);
-  console.log("Image:", product.image);
-  console.log("Images:", product.images);
-});
+        data.products?.forEach((product) => {
+        console.log("Product:", product.name);
+        console.log("Image:", product.image);
+        console.log("Images:", product.images);
+        });
 
         if (response.ok) {
           setDbProducts(data.products || []);

@@ -101,7 +101,7 @@ function Products() {
       products={filteredProducts}
       selectedCategory={selectedCategory}
     />
-      <h2 style={{ marginLeft: "5rem" }}>
+      <h2 style={{marginLeft:"5rem"}}>
         {selectedCategory ||
           (showOffers
             ? "Special Offers"

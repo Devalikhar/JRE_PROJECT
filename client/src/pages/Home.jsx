@@ -20,7 +20,9 @@ export default function Home() {
                 <img
                   src={category.image}
                   alt={category.name}
-                  loading="lazy"
+                  loading="eager"  
+                  decoding="async"
+
                 />
               </Link>
             </div>
