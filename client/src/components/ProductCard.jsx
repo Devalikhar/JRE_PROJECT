@@ -1,12 +1,16 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { Link,useNavigate } from "react-router-dom";
 import { ArrowUpRight, Heart, ShoppingCart, Star } from "lucide-react";
 import { addItem, getItems, removeItem } from "../utils/store";
 import "./ProductCard.css";
 import notify from "../utils/notify";
 
 export default function ProductCard({ product }) {
+  const navigate = useNavigate();
+  const [showLoginPopup, setShowLoginPopup] = useState(false);
 
+  const isLoggedIn = !!localStorage.getItem("token");
   const productId = product._id || product.id;
 
   const [isLiked, setIsLiked] = useState(() =>
@@ -30,7 +34,12 @@ export default function ProductCard({ product }) {
       window.removeEventListener("jre-store-update", update);
   }, [productId]);
 
-const handleLike = () => {
+  const handleLike = () => {
+  if (!isLoggedIn) {
+    setShowLoginPopup(true);
+    return;
+  }
+
   if (isLiked) {
     removeItem("wishlist", productId);
 
@@ -51,6 +60,11 @@ const handleLike = () => {
 };
 
 const handleAddToCart = () => {
+  if (!isLoggedIn) {
+    setShowLoginPopup(true);
+    return;
+  }
+
   addItem("cart", product);
 
   notify.success(
@@ -69,6 +83,7 @@ const productImage = Array.isArray(product.image)
   : product.image || product.imageUrl || "";
 
   return (
+    <>
     <div className="product-card">
 
       {/* PRODUCT IMAGE */}
@@ -192,7 +207,56 @@ const productImage = Array.isArray(product.image)
 </button>
 
 
+  </div>
+</div>
+
+  
+
+
+{showLoginPopup &&
+  createPortal(
+    <div
+      className="login-popup-overlay"
+      onClick={() => setShowLoginPopup(false)}
+    >
+      <div
+        className="login-popup"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="login-popup-close"
+          onClick={() => setShowLoginPopup(false)}
+        >
+          ×
+        </button>
+
+        <h2>Login Required</h2>
+
+        <p>
+          Please login to your account to add products
+          to your cart or wishlist.
+        </p>
+
+        <div className="login-popup-buttons">
+          <button
+            className="login-cancel-btn"
+            onClick={() => setShowLoginPopup(false)}
+          >
+            Cancel
+          </button>
+
+          <button
+            className="login-confirm-btn"
+            onClick={() => navigate("/login")}
+          >
+            Login
+          </button>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body
+  )}
+  </>
+   
   );
 }

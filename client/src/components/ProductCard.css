@@ -405,3 +405,74 @@
 
 
 }
+
+
+
+
+
+.login-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.login-popup {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.login-popup h2 {
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.login-popup p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.login-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.login-popup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.login-popup-buttons button {
+  padding: 11px 24px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.login-cancel-btn {
+  background: #eee;
+  color: #333;
+}
+
+.login-confirm-btn {
+  background: #222;
+  color: white;
+}
