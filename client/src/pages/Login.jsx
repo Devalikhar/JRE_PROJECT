@@ -51,7 +51,22 @@ export default function Login() {
         }
       );
 
-      const data = await response.json();
+      // const data = await response.json();
+      const responseText = await response.text();
+
+console.log("API URL:", import.meta.env.VITE_API_URL);
+console.log("Response Status:", response.status);
+console.log("Response:", responseText);
+
+let data;
+
+try {
+  data = JSON.parse(responseText);
+} catch {
+  throw new Error(
+    `Server returned non-JSON response: ${responseText}`
+  );
+}
 
       if (!response.ok) {
         notify.error(
