@@ -114,7 +114,7 @@
 
 
 
-import { NavLink } from "react-router-dom";
+import { NavLink,useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   PackagePlus,
@@ -136,7 +136,7 @@ export default function Sidebar({ open, onClose,collapsed, onToggleCollapse }) {
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const isSuperAdmin = user?.role === "superadmin";
-
+  const navigate = useNavigate();
 
   const menuItems = [
     {
@@ -307,8 +307,7 @@ export default function Sidebar({ open, onClose,collapsed, onToggleCollapse }) {
             onClick={() => {
               localStorage.removeItem("token");
               localStorage.removeItem("user");
-
-              window.location.href = "/login";
+              navigate("/login", { replace: true });
             }}
           >
             <LogOut size={19} />
