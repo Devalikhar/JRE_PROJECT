@@ -63,7 +63,8 @@ export default function Signup() {
       setLoading(true);
 
       const response = await fetch(
-        "import.meta.env.VITE_API_URL/api/auth/signup",
+        // "import.meta.env.VITE_API_URL/api/auth/signup",
+        `${import.meta.env.VITE_API_URL}/api/auth/signup`,
         {
           method: "POST",
           headers: {
@@ -109,7 +110,8 @@ const handleVerifyOTP = async (e) => {
     setLoading(true);
 
     const response = await fetch(
-      "import.meta.env.VITE_API_URL/api/auth/verify-otp",
+      // "import.meta.env.VITE_API_URL/api/auth/verify-otp",
+      `${import.meta.env.VITE_API_URL}/api/auth/verify-otp`,
       {
         method: "POST",
         headers: {
