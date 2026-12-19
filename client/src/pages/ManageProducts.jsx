@@ -135,7 +135,7 @@ const outOfStockProducts = products.filter(
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/products/${id}`,
+        `${VITE_API_URL}/api/products/${id}`,
         {
           method: "DELETE",
           headers: {

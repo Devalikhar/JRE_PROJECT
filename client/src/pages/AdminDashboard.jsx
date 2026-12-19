@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink,useNavigate } from "react-router-dom";
 import {
     LayoutDashboard,
     Users,
@@ -43,7 +43,7 @@ export default function AdminDashboard() {
     const [loading, setLoading] = useState(true);
 
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-
+    const navigate = useNavigate();
     useEffect(() => {
         const fetchStats = async () => {
             try {
@@ -208,7 +208,8 @@ export default function AdminDashboard() {
                     onClick={() => {
                         localStorage.removeItem("token");
                         localStorage.removeItem("user");
-                        window.location.href = "/login";
+                        navigate("/login", { replace: true });
+
                     }}
                 >
                     <LogOut size={19} />
