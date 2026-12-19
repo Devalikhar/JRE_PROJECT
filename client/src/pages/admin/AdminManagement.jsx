@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import "./AdminManagement.css";
 
-const API = "http//import.meta.env.VITE_API_URL/api/admins";
+const API = `http//${import.meta.env.VITE_API_URL}/api/admins`;
 
 const roles = [
   { value: "product_manager", label: "Product Manager" },

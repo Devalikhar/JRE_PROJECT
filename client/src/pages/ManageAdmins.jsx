@@ -21,7 +21,7 @@ export default function ManageAdmins() {
             setLoading(true);
 
             const response = await fetch(
-                "import.meta.env.VITE_API_URL/api/users/admins",
+                `${import.meta.env.VITE_API_URL}/api/users/admins`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -60,7 +60,7 @@ export default function ManageAdmins() {
 
         try {
             const response = await fetch(
-                "import.meta.env.VITE_API_URL/api/users/create-admin",
+                `${import.meta.env.VITE_API_URL}/api/users/create-admin`,
                 {
                     method: "POST",
                     headers: {

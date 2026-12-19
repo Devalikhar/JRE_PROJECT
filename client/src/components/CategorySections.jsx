@@ -23,7 +23,7 @@ export default function CategorySections() {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "import.meta.env.VITE_API_URL/api/products"
+          `${import.meta.env.VITE_API_URL}/api/products`
         );
 
         const data = await response.json();

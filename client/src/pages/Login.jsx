@@ -54,7 +54,7 @@ export default function Login() {
       // const data = await response.json();
       const responseText = await response.text();
 
-console.log("API URL:", import.meta.env.VITE_API_URL);
+console.log("API URL:", `${import.meta.env.VITE_API_URL}`);
 console.log("Response Status:", response.status);
 console.log("Response:", responseText);
 

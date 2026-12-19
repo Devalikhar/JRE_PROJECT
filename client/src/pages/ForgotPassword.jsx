@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import "./ForgotPassword.css";
 import { toast } from "react-toastify";
 
-const API = "import.meta.env.VITE_API_URL/api/auth";
+const API = `${import.meta.env.VITE_API_URL}/api/auth`;
 
 export default function ForgotPassword() {
   const navigate = useNavigate();

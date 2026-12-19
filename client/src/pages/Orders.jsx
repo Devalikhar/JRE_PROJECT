@@ -28,7 +28,7 @@ const ordersPerPage = 5;
     setLoading(true);
 
     const response = await fetch(
-      "import.meta.env.VITE_API_URL/api/orders",
+      `${import.meta.env.VITE_API_URL}/api/orders`,
       {
         headers: {
           Authorization: `Bearer ${getToken()}`,
@@ -93,7 +93,7 @@ const cancelledOrders = orders.filter(
   const updateStatus = async (id, status) => {
     try {
       const response = await fetch(
-        `import.meta.env.VITE_API_URL/api/orders/${id}/status`,
+        `${import.meta.env.VITE_API_URL}/api/orders/${id}/status`,
         {
           method: "PUT",
           headers: {
@@ -130,7 +130,7 @@ const cancelledOrders = orders.filter(
 
   try {
     const response = await fetch(
-      `import.meta.env.VITE_API_URL/api/orders/${id}`,
+      `${import.meta.env.VITE_API_UR}L/api/orders/${id}`,
       {
         method: "DELETE",
         headers: {

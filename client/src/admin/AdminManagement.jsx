@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./AdminManagement.css";
 
-const API_URL = "import.meta.env.VITE_API_URL/api/users";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/users`;
 
 export default function AdminManagement() {
   const [admins, setAdmins] = useState([]);

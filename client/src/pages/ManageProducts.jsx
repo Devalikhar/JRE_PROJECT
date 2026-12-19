@@ -26,7 +26,7 @@ export default function ManageProducts() {
     try {
       setLoading(true);
 
-      const response = await fetch("import.meta.env.VITE_API_URL/api/products");
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/products`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -52,7 +52,7 @@ export default function ManageProducts() {
     }
 
     const response = await fetch(
-      "import.meta.env.VITE_API_URL/api/orders/my-orders",
+      `${import.meta.env.VITE_API_URL}/api/orders/my-orders`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -135,7 +135,7 @@ const outOfStockProducts = products.filter(
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `import.meta.env.VITE_API_URL/api/products/${id}`,
+        `${import.meta.env.VITE_API_URL}/api/products/${id}`,
         {
           method: "DELETE",
           headers: {

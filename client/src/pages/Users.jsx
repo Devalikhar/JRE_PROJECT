@@ -30,7 +30,7 @@ export default function Users() {
       setLoading(true);
 
       const response = await fetch(
-        "import.meta.env.VITE_API_URL/api/users",
+        `${import.meta.env.VITE_API_URL}/api/users`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -105,7 +105,7 @@ export default function Users() {
 
     try {
       const response = await fetch(
-        `import.meta.env.VITE_API_URL/api/users/${user._id}/${action}`,
+        `${import.meta.env.VITE_API_URL}/api/users/${user._id}/${action}`,
         {
           method: "PATCH",
           headers: {
@@ -134,7 +134,7 @@ export default function Users() {
 
     try {
       const response = await fetch(
-        `import.meta.env.VITE_API_URL/api/users/${user._id}`,
+        `${import.meta.env.VITE_API_URL}/api/users/${user._id}`,
         {
           method: "DELETE",
           headers: {
