@@ -312,7 +312,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="jre-mobile-drawer"
         >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          {menuOpen ? <X size={0} /> : <Menu size={26} />}
         </button>
 
       </div>

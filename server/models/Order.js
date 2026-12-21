@@ -56,7 +56,16 @@ const orderSchema = new mongoose.Schema(
       enum: ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"],
       default: "Pending",
     },
+    stripeSessionId: {
+    type: String,
+    default: "",
+    },
+    stripePaymentIntentId: {
+    type: String,
+    default: "",
+    },
   },
+  
   { timestamps: true }
 );
 

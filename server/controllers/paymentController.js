@@ -1,0 +1,300 @@
+
+const stripe = require("../config/stripe");
+const Order = require("../models/Order");
+const Product = require("../models/Product");
+const mongoose = require("mongoose");
+
+exports.createCheckoutSession = async (req, res) => {
+  const reservedProducts = [];
+  let createdOrder = null;
+
+  try {
+    const { customer, items } = req.body;
+
+    // 1. Validate customer details
+    if (
+      !customer?.name ||
+      !customer?.email ||
+      !customer?.address
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide all customer details."
+      });
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Your cart is empty."
+      });
+    }
+
+    // 2. Combine duplicate products in the cart
+    const productQuantities = new Map();
+
+    for (const item of items) {
+      const productId = String(item.productId || "");
+      const quantity = Number(item.quantity);
+
+      if (
+        !mongoose.Types.ObjectId.isValid(productId) ||
+        !Number.isInteger(quantity) ||
+        quantity <= 0
+      ) {
+        throw new Error("Invalid product or quantity.");
+      }
+
+      productQuantities.set(
+        productId,
+        (productQuantities.get(productId) || 0) + quantity
+      );
+    }
+
+    // 3. Fetch products and calculate prices from MongoDB
+    const orderItems = [];
+    const stripeLineItems = [];
+
+    for (const [productId, quantity] of productQuantities) {
+      const product = await Product.findById(productId);
+
+      if (!product) {
+        throw new Error("A product in your cart no longer exists.");
+      }
+
+      if (product.stock < quantity) {
+        throw new Error(
+          `Insufficient stock for ${product.name}.`
+        );
+      }
+
+      orderItems.push({
+        productId: product._id.toString(),
+        name: product.name,
+        price: product.price,
+        quantity,
+        image: product.image?.[0] || ""
+      });
+
+      stripeLineItems.push({
+        price_data: {
+          currency: "inr",
+          product_data: {
+            name: product.name
+          },
+          unit_amount: Math.round(product.price * 100)
+        },
+        quantity
+      });
+    }
+
+    // 4. Calculate the total on the backend
+    const totalAmount = orderItems.reduce(
+      (total, item) => total + item.price * item.quantity,
+      0
+    );
+
+    // 5. Reserve stock so two customers cannot buy
+    // the same remaining stock simultaneously
+    for (const item of orderItems) {
+      const updatedProduct = await Product.findOneAndUpdate(
+        {
+          _id: item.productId,
+          stock: { $gte: item.quantity }
+        },
+        {
+          $inc: { stock: -item.quantity }
+        },
+        { new: true }
+      );
+
+      if (!updatedProduct) {
+        throw new Error(
+          `Insufficient stock for ${item.name}. Please try again.`
+        );
+      }
+
+      reservedProducts.push({
+        productId: item.productId,
+        quantity: item.quantity
+      });
+    }
+
+    // 6. Create a pending order in MongoDB
+    const order = await Order.create({
+      userId: req.user._id,
+      orderNumber: "JRE" + Date.now(),
+      customer,
+      items: orderItems,
+      totalAmount,
+      paymentMethod: "Stripe",
+      paymentStatus: "Pending",
+      status: "Pending"
+    });
+
+    createdOrder = order;
+
+    // 7. Create Stripe Checkout Session
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      line_items: stripeLineItems,
+      customer_email: customer.email,
+
+      metadata: {
+        orderId: order._id.toString()
+      },
+
+      success_url:
+        `${process.env.FRONTEND_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+
+      cancel_url:
+        `${process.env.FRONTEND_URL}/payment-cancel`
+    });
+
+    // 8. Save Stripe session ID in MongoDB
+    order.stripeSessionId = session.id;
+    await order.save();
+
+    // 9. Send checkout URL to React
+    return res.status(200).json({
+      success: true,
+      message: "Stripe checkout session created.",
+      checkoutUrl: session.url,
+      orderId: order._id
+    });
+
+  } catch (error) {
+    console.error("STRIPE CHECKOUT ERROR:", error);
+
+    // Restore reserved stock if checkout creation fails
+    for (const item of reservedProducts) {
+      await Product.findByIdAndUpdate(
+        item.productId,
+        { $inc: { stock: item.quantity } }
+      );
+    }
+
+    // Remove the pending order if checkout creation failed
+    if (createdOrder) {
+      await Order.findByIdAndDelete(createdOrder._id);
+    }
+
+    return res.status(error.message.includes("Insufficient stock") ? 409 : 500).json({
+      success: false,
+      message: error.message || "Unable to create Stripe checkout."
+    });
+  }
+};
+
+
+
+
+
+exports.stripeWebhook = async (req, res) => {
+  const signature = req.headers["stripe-signature"];
+
+  let event;
+
+  // 1. Verify that the webhook request came from Stripe
+  try {
+    event = stripe.webhooks.constructEvent(
+      req.body,
+      signature,
+      process.env.STRIPE_WEBHOOK_SECRET
+    );
+  } catch (error) {
+    console.error("STRIPE WEBHOOK SIGNATURE ERROR:", error.message);
+
+    return res.status(400).send(
+      `Webhook Error: ${error.message}`
+    );
+  }
+
+  try {
+    // 2. Handle successful checkout
+    if (event.type === "checkout.session.completed") {
+      const session = event.data.object;
+
+      // Only mark the order paid when Stripe confirms payment
+      if (session.payment_status !== "paid") {
+        return res.status(200).json({ received: true });
+      }
+
+      const orderId = session.metadata?.orderId;
+
+      if (!orderId) {
+        console.error("Order ID missing in Stripe metadata.");
+        return res.status(200).json({ received: true });
+      }
+
+      const order = await Order.findOne({
+        _id: orderId,
+        stripeSessionId: session.id
+      });
+
+      if (!order) {
+        console.error("Matching JRE order not found.");
+        return res.status(200).json({ received: true });
+      }
+
+      // 3. Prevent duplicate webhook processing
+      if (order.paymentStatus !== "Paid") {
+        order.paymentStatus = "Paid";
+        order.status = "Processing";
+        order.stripePaymentIntentId =
+          session.payment_intent || "";
+
+        await order.save();
+
+        console.log(
+          `JRE Order ${order.orderNumber} payment successful.`
+        );
+      }
+    }
+
+    // 4. Handle expired checkout sessions
+    if (event.type === "checkout.session.expired") {
+      const session = event.data.object;
+      const orderId = session.metadata?.orderId;
+
+      if (orderId) {
+        const order = await Order.findOne({
+          _id: orderId,
+          stripeSessionId: session.id,
+          paymentStatus: "Pending"
+        });
+
+        if (order) {
+          // Restore reserved stock
+          for (const item of order.items) {
+            await Product.findByIdAndUpdate(
+              item.productId,
+              {
+                $inc: { stock: item.quantity }
+              }
+            );
+          }
+
+          order.paymentStatus = "Failed";
+          order.status = "Cancelled";
+
+          await order.save();
+
+          console.log(
+            `Stock restored for expired order ${order.orderNumber}.`
+          );
+        }
+      }
+    }
+
+    return res.status(200).json({ received: true });
+
+  } catch (error) {
+    console.error("STRIPE WEBHOOK PROCESSING ERROR:", error);
+
+    // Non-2xx response makes Stripe retry the event
+    return res.status(500).json({
+      received: false
+    });
+  }
+};

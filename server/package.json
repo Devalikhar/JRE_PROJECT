@@ -23,7 +23,8 @@
     "multer": "^2.5.0",
     "multer-storage-cloudinary": "^4.0.0",
     "nodemailer": "^10.6.1",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
