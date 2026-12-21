@@ -6,7 +6,7 @@ const promotions = [
     title: "Upgrade Your Entertainment",
     description: "Discover the latest TVs, speakers and smart gadgets.",
     category: "Electronics",
-    image: "/images/electroics.jpg",
+    image: "/images/electronics.jpg",
   },
   {
     title: "Smart Living Starts Here",
