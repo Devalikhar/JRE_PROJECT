@@ -322,3 +322,37 @@
     width: 100%;
   }
 }
+
+
+
+
+
+
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-top: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.payment-option:has(input:checked) {
+  border-color: #174ea6;
+  background: #f4f8ff;
+}
+
+.payment-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: #174ea6;
+}
+
+.payment-option p {
+  margin: 5px 0 0;
+  color: #666;
+  font-size: 13px;
+}

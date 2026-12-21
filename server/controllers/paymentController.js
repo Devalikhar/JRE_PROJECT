@@ -34,6 +34,26 @@ exports.createCheckoutSession = async (req, res) => {
     const productQuantities = new Map();
 
     for (const item of items) {
+
+
+      console.log("RECEIVED ITEM:", item);
+
+console.log("PRODUCT ID:", item.productId);
+console.log("QUANTITY:", item.quantity);
+
+console.log(
+  "VALID OBJECT ID:",
+  mongoose.Types.ObjectId.isValid(
+    String(item.productId || "")
+  )
+);
+
+console.log(
+  "VALID QUANTITY:",
+  Number.isInteger(Number(item.quantity)) &&
+  Number(item.quantity) > 0
+);
+      
       const productId = String(item.productId || "");
       const quantity = Number(item.quantity);
 
@@ -50,6 +70,7 @@ exports.createCheckoutSession = async (req, res) => {
         (productQuantities.get(productId) || 0) + quantity
       );
     }
+
 
     // 3. Fetch products and calculate prices from MongoDB
     const orderItems = [];

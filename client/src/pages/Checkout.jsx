@@ -31,7 +31,7 @@ const products = JSON.parse(
 
   const [address, setAddress] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const [paymentMethod, setPaymentMethod] = useState("COD");
   // Handle customer input changes
   const handleCustomerChange = (e) => {
     const { name, value } = e.target;
@@ -60,118 +60,256 @@ const products = JSON.parse(
     0
   );
 
-  const handlePlaceOrder = async (e) => {
-    e.preventDefault();
+//   const handlePlaceOrder = async (e) => {
+//     e.preventDefault();
 
-    if (!user) {
-      alert("Please login before placing an order.");
-      navigate("/login");
-      return;
-    }
+//     if (!user) {
+//       alert("Please login before placing an order.");
+//       navigate("/login");
+//       return;
+//     }
 
-    if (!customer.name.trim() ||
-        !customer.email.trim() ||
-        !customer.phone.trim()) {
-      alert("Please fill all customer information.");
-      return;
-    }
+//     if (!customer.name.trim() ||
+//         !customer.email.trim() ||
+//         !customer.phone.trim()) {
+//       alert("Please fill all customer information.");
+//       return;
+//     }
 
-    if (!address.trim()) {
-      alert("Please enter your delivery address.");
-      return;
-    }
+//     if (!address.trim()) {
+//       alert("Please enter your delivery address.");
+//       return;
+//     }
 
-    if (products.length === 0) {
-      alert("No products selected for checkout.");
-      navigate("/cart");
-      return;
-    }
+//     if (products.length === 0) {
+//       alert("No products selected for checkout.");
+//       navigate("/cart");
+//       return;
+//     }
 
-    try {
-      setLoading(true);
+//     try {
+//       setLoading(true);
 
-       const token = localStorage.getItem("token");
+//        const token = localStorage.getItem("token");
 
-    if (!token) {
+//     if (!token) {
+//     alert("Your session has expired. Please login again.");
+//     navigate("/login");
+//     return;
+//     }
+
+//       const orderData = {
+//         customer: {
+//           name: customer.name,
+//           email: customer.email,
+//           phone: customer.phone,
+//           address,
+//         },
+
+//         items: products.map((item) => ({
+//           productId: item._id || item.id,
+//           name: item.name || item.title,
+//           price: Number(item.price || 0),
+//           quantity: Number(item.quantity || 1),
+//           image: getProductImage(item),
+//         })),
+
+//         totalAmount: total,
+//       };
+
+//       // const token = localStorage.getItem("token");
+// console.log("CHECKOUT ITEMS:", Products);
+// console.log("ORDER DATA:", orderData);
+// const response = await fetch(
+//   `${import.meta.env.VITE_API_URL}/api/orders`,
+//   {
+//     method: "POST",
+//     headers: {
+//       "Content-Type": "application/json",
+//       Authorization: `Bearer ${token}`,
+//     },
+//     body: JSON.stringify(orderData),
+//   }
+// );
+
+// console.log("Products value:", products);
+// console.log("Is products an array:", Array.isArray(products));
+// console.log("Order items:", orderData.items);
+// console.log("First order item:", orderData.items[0]);
+
+//       const data = await response.json();
+
+//       if (!response.ok) {
+//         throw new Error(
+//           data.message || "Failed to place order"
+//         );
+//       }
+
+//       const cart = getItems("cart");
+
+// const purchasedIds = products.map((item) =>
+//   String(item._id || item.id)
+// );
+
+// const updatedCart = cart.filter(
+//   (item) =>
+//     !purchasedIds.includes(
+//       String(item._id || item.id)
+//     )
+// );
+
+// setItems("cart", updatedCart);
+
+//       localStorage.removeItem(checkoutKey);
+      
+//       alert("Order placed successfully!");
+
+//       navigate("/");
+//     } 
+// catch (error) {
+//       alert(error.message);
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+
+
+
+
+const handlePlaceOrder = async (e) => {
+  e.preventDefault();
+
+  if (!user) {
+    alert("Please login before placing an order.");
+    navigate("/login");
+    return;
+  }
+
+  if (
+    !customer.name.trim() ||
+    !customer.email.trim() ||
+    !customer.phone.trim()
+  ) {
+    alert("Please fill all customer information.");
+    return;
+  }
+
+  if (!address.trim()) {
+    alert("Please enter your delivery address.");
+    return;
+  }
+
+  if (products.length === 0) {
+    alert("No products selected for checkout.");
+    navigate("/cart");
+    return;
+  }
+
+  const token = localStorage.getItem("token");
+
+  if (!token) {
     alert("Your session has expired. Please login again.");
     navigate("/login");
     return;
+  }
+
+  try {
+    setLoading(true);
+
+    const orderData = {
+      customer: {
+        name: customer.name,
+        email: customer.email,
+        phone: customer.phone,
+        address,
+      },
+
+      items: products.map((item) => ({
+        productId: item._id || item.id,
+        name: item.name || item.title,
+        price: Number(item.price || 0),
+        quantity: Number(item.quantity || 1),
+        image: getProductImage(item),
+      })),
+
+      totalAmount: total,
+    };
+
+
+
+    console.log("CHECKOUT PRODUCTS:", products);
+
+console.log("ORDER ITEMS:", orderData.items);
+
+orderData.items.forEach((item) => {
+  console.log("Product ID:", item.productId);
+  console.log("Product ID type:", typeof item.productId);
+  console.log("Quantity:", item.quantity);
+  console.log("Quantity type:", typeof item.quantity);
+});
+
+    // Select API according to payment method
+    const endpoint =
+      paymentMethod === "STRIPE"
+        ? "/api/payments/create-checkout-session"
+        : "/api/orders";
+
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}${endpoint}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(orderData),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to process order.");
     }
 
-      const orderData = {
-        customer: {
-          name: customer.name,
-          email: customer.email,
-          phone: customer.phone,
-          address,
-        },
-
-        items: products.map((item) => ({
-          productId: item._id || item.id,
-          name: item.name || item.title,
-          price: Number(item.price || 0),
-          quantity: Number(item.quantity || 1),
-          image: getProductImage(item),
-        })),
-
-        totalAmount: total,
-      };
-
-      // const token = localStorage.getItem("token");
-console.log("CHECKOUT ITEMS:", Products);
-console.log("ORDER DATA:", orderData);
-const response = await fetch(
-  `${import.meta.env.VITE_API_URL}/api/orders`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(orderData),
-  }
-);
-
-console.log("Products value:", products);
-console.log("Is products an array:", Array.isArray(products));
-console.log("Order items:", orderData.items);
-console.log("First order item:", orderData.items[0]);
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to place order"
-        );
+    // Stripe payment: redirect customer to Stripe Checkout
+    if (paymentMethod === "STRIPE") {
+      if (!data.checkoutUrl) {
+        throw new Error("Stripe checkout URL was not received.");
       }
 
-      const cart = getItems("cart");
-
-const purchasedIds = products.map((item) =>
-  String(item._id || item.id)
-);
-
-const updatedCart = cart.filter(
-  (item) =>
-    !purchasedIds.includes(
-      String(item._id || item.id)
-    )
-);
-
-setItems("cart", updatedCart);
-
-      localStorage.removeItem(checkoutKey);
-      
-      alert("Order placed successfully!");
-
-      navigate("/");
-    } 
-catch (error) {
-      alert(error.message);
-    } finally {
-      setLoading(false);
+      window.location.assign(data.checkoutUrl);
+      return;
     }
-  };
+
+    // COD: preserve existing order flow
+    const cart = getItems("cart");
+
+    const purchasedIds = products.map((item) =>
+      String(item._id || item.id)
+    );
+
+    const updatedCart = cart.filter(
+      (item) =>
+        !purchasedIds.includes(
+          String(item._id || item.id)
+        )
+    );
+
+    setItems("cart", updatedCart);
+    localStorage.removeItem(checkoutKey);
+
+    alert("Order placed successfully!");
+    navigate("/");
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   if (products.length === 0) {
     return (
@@ -302,16 +440,53 @@ catch (error) {
           </strong>
         </div>
 
-        <div className="checkout-payment">
+        {/* <div className="checkout-payment">
           <div>
             <strong>Payment Method</strong>
             <p>Cash on Delivery</p>
           </div>
           <span className="cod-label">COD</span>
-        </div>
+        </div> */}
+
+
+
+<div className="checkout-payment">
+  <strong>Select Payment Method</strong>
+
+  <label className="payment-option">
+    <input
+      type="radio"
+      name="paymentMethod"
+      value="COD"
+      checked={paymentMethod === "COD"}
+      onChange={(e) => setPaymentMethod(e.target.value)}
+    />
+
+    <div>
+      <strong>Cash on Delivery</strong>
+      <p>Pay when your order is delivered.</p>
+    </div>
+  </label>
+
+  <label className="payment-option">
+    <input
+      type="radio"
+      name="paymentMethod"
+      value="STRIPE"
+      checked={paymentMethod === "STRIPE"}
+      onChange={(e) => setPaymentMethod(e.target.value)}
+    />
+
+    <div>
+      <strong>Pay Online with Stripe</strong>
+      <p>Secure online payment through Stripe Checkout.</p>
+    </div>
+  </label>
+  </div>
+
 
         <div className="checkout-actions">
-          <button
+          {/* <button
             type="submit"
             className="checkout-submit"
             disabled={loading}
@@ -319,6 +494,17 @@ catch (error) {
             {loading
               ? "Placing Order..."
               : "Place Order"}
+          </button> */}
+          <button
+            type="submit"
+            className="checkout-submit"
+            disabled={loading}
+          >
+          {loading
+          ? "Please wait..."
+          : paymentMethod === "STRIPE"
+          ? "Pay Now"
+          : "Place Order"}
           </button>
         </div>
 
