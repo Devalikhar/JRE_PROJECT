@@ -1,6 +1,14 @@
 
 import { useSearchParams, Link } from "react-router-dom";
-import { CheckCircle2, Package, ShoppingBag } from "lucide-react";
+import {
+  CheckCircle2,
+  Package,
+  ShoppingBag,
+  ArrowRight,
+  ShieldCheck,
+  Truck
+} from "lucide-react";
+
 import "./PaymentSuccess.css";
 
 export default function PaymentSuccess() {
@@ -8,59 +16,126 @@ export default function PaymentSuccess() {
   const sessionId = searchParams.get("session_id");
 
   return (
-    <div className="payment-page">
-      <div className="payment-card">
+    <div className="jre-success-page">
 
-        <div className="payment-icon success-icon">
-          <CheckCircle2 size={55} strokeWidth={1.8} />
-        </div>
+      <div className="success-container">
 
-        <span className="payment-status">
-          PAYMENT COMPLETED
-        </span>
+        {/* Success Header */}
+        <div className="success-header">
 
-        <h1>Thank You for Your Order!</h1>
-
-        <p className="payment-description">
-          Your payment process has been completed.
-          Thank you for shopping with Jaanta Raja Enterprises.
-        </p>
-
-        <div className="payment-info">
-          <Package size={22} />
-          <div>
-            <strong>What's next?</strong>
-            <p>
-              You can track your order and check its latest status
-              from your My Orders section.
-            </p>
+          <div className="success-check">
+            <CheckCircle2 size={48} />
           </div>
-        </div>
 
-        {!sessionId && (
-          <p className="payment-warning">
-            Payment session information is missing.
-            Please check your orders.
+          <span className="success-label">
+            ORDER CONFIRMATION
+          </span>
+
+          <h1>
+            Your Order Has Been Placed!
+          </h1>
+
+          <p>
+            Thank you for shopping with Jaanta Raja Enterprises.
+            We're getting your order ready.
           </p>
-        )}
 
-        <div className="payment-actions">
-          <Link to="/my-orders" className="primary-payment-btn">
-            <Package size={18} />
-            View My Orders
-          </Link>
-
-          <Link to="/" className="secondary-payment-btn">
-            <ShoppingBag size={18} />
-            Continue Shopping
-          </Link>
         </div>
 
-        <p className="payment-footer">
-          Thank you for choosing JRE!
-        </p>
+        {/* Order Confirmation */}
+        <div className="success-main-card">
+
+          <div className="success-message">
+            <div className="success-message-icon">
+              <ShieldCheck size={24} />
+            </div>
+
+            <div>
+              <h3>Payment process completed</h3>
+              <p>
+                Your payment session has returned successfully.
+                Check My Orders for the latest confirmed payment status.
+              </p>
+            </div>
+          </div>
+
+          {sessionId && (
+            <div className="session-details">
+              <span>Payment session reference</span>
+              <strong>{sessionId}</strong>
+            </div>
+          )}
+
+          {!sessionId && (
+            <p className="session-warning">
+              Payment session reference is unavailable.
+              Please check your orders.
+            </p>
+          )}
+
+          <div className="success-divider"></div>
+
+          <h3 className="next-heading">
+            What's next?
+          </h3>
+
+          <div className="next-steps">
+
+            <div className="next-step">
+              <div className="next-icon">
+                <Package size={22} />
+              </div>
+              <div>
+                <strong>Order Processing</strong>
+                <p>
+                  Your order details are available in My Orders.
+                </p>
+              </div>
+            </div>
+
+            <div className="next-step">
+              <div className="next-icon">
+                <Truck size={22} />
+              </div>
+              <div>
+                <strong>Track Your Order</strong>
+                <p>
+                  Follow your order status as it progresses.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <div className="success-buttons">
+
+            <Link
+              to="/my-orders"
+              className="track-order-btn"
+            >
+              View My Orders
+              <ArrowRight size={18} />
+            </Link>
+
+            <Link
+              to="/"
+              className="continue-shopping-btn"
+            >
+              <ShoppingBag size={18} />
+              Continue Shopping
+            </Link>
+
+          </div>
+
+        </div>
+
+        <div className="success-footer">
+          <ShieldCheck size={17} />
+          <span>Thank you for choosing JRE. We appreciate your trust!</span>
+        </div>
 
       </div>
+
     </div>
   );
 }
