@@ -36,6 +36,8 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ManageAdmins from "./pages/ManageAdmins";
 import "./App.css";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentCancel from "./pages/PaymentCancel";
 
 export default function App() {
   return (
@@ -59,6 +61,8 @@ export default function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/profile" element={<Profile />} />
+          <Route  path="/payment-success" element={<PaymentSuccess />}/>
+          <Route path="/payment-cancel" element={<PaymentCancel />}/>
         </Route>
 
         {/* LOGIN AND SIGNUP */}
