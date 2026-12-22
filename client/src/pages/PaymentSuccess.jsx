@@ -1,7 +1,7 @@
 
 import { useSearchParams, Link } from "react-router-dom";
 import { CheckCircle2, Package, ShoppingBag } from "lucide-react";
-import "./PaymentResult.css";
+import "./PaymentSuccess.css";
 
 export default function PaymentSuccess() {
   const [searchParams] = useSearchParams();
