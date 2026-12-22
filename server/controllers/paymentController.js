@@ -1,4 +1,3 @@
-
 const stripe = require("../config/stripe");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
@@ -273,40 +272,51 @@ exports.stripeWebhook = async (req, res) => {
       }
     }
 
-    // 4. Handle expired checkout sessions
-    if (event.type === "checkout.session.expired") {
-      const session = event.data.object;
-      const orderId = session.metadata?.orderId;
 
-      if (orderId) {
-        const order = await Order.findOne({
-          _id: orderId,
-          stripeSessionId: session.id,
-          paymentStatus: "Pending"
-        });
 
-        if (order) {
-          // Restore reserved stock
-          for (const item of order.items) {
-            await Product.findByIdAndUpdate(
-              item.productId,
-              {
-                $inc: { stock: item.quantity }
-              }
-            );
-          }
+    // 4. Handle expired or asynchronously failed sessions
+      // Handle expired or asynchronously failed sessions
+if (
+  event.type === "checkout.session.expired" ||
+  event.type === "checkout.session.async_payment_failed"
+) {
+  const session = event.data.object;
+  const orderId = session.metadata?.orderId;
 
-          order.paymentStatus = "Failed";
-          order.status = "Cancelled";
-
-          await order.save();
-
-          console.log(
-            `Stock restored for expired order ${order.orderNumber}.`
-          );
+  if (orderId) {
+    // Update order only if it is still Pending
+    const order = await Order.findOneAndUpdate(
+      {
+        _id: orderId,
+        stripeSessionId: session.id,
+        paymentStatus: "Pending",
+        status: "Pending"
+      },
+      {
+        $set: {
+          paymentStatus: "Failed",
+          status: "Cancelled"
         }
+      },
+      { new: true }
+    );
+
+    if (order) {
+      // Restore reserved product stock
+      for (const item of order.items) {
+        await Product.findByIdAndUpdate(
+          item.productId,
+          { $inc: { stock: item.quantity } }
+        );
       }
+
+      console.log(`Stock restored for order ${order.orderNumber}.`);
+    } else {
+      console.log("Order already processed or not eligible.");
     }
+  }
+}
+
 
     return res.status(200).json({ received: true });
 
