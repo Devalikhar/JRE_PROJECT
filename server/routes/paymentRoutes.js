@@ -4,7 +4,8 @@ const router = express.Router();
 
 const {
   createCheckoutSession,
-  cancelCheckoutSession
+  cancelCheckoutSession,
+  resumeCheckoutSession
 } = require("../controllers/paymentController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -21,6 +22,14 @@ router.post(
   "/cancel-checkout-session",
   authMiddleware,
   cancelCheckoutSession
+);
+
+
+
+router.post(
+  "/resume-checkout-session",
+  authMiddleware,
+  resumeCheckoutSession
 );
 
 module.exports = router;

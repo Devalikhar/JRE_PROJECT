@@ -1,4 +1,3 @@
-
 const stripe = require("../config/stripe");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
@@ -403,3 +402,61 @@ exports.stripeWebhook = async (req, res) => {
     await session.endSession();
   }
 };
+
+
+
+
+
+
+
+
+exports.resumeCheckoutSession = async (req, res) => {
+  try {
+    const { orderId } = req.body;
+
+    const order = await Order.findOne({
+      _id: orderId,
+      userId: req.user._id,
+      paymentMethod: "Stripe",
+      paymentStatus: "Pending",
+      status: "Pending"
+    });
+
+    if (!order || !order.stripeSessionId) {
+      return res.status(404).json({
+        message: "Pending payment session not found."
+      });
+    }
+
+    // Retrieve the existing Stripe session
+    const checkoutSession =
+      await stripe.checkout.sessions.retrieve(
+        order.stripeSessionId
+      );
+
+    // Only reopen an unpaid, active session
+    if (
+      checkoutSession.status !== "open" ||
+      checkoutSession.payment_status === "paid" ||
+      !checkoutSession.url
+    ) {
+      return res.status(400).json({
+        message: "This payment session is no longer available."
+      });
+    }
+
+    return res.status(200).json({
+      checkoutUrl: checkoutSession.url
+    });
+
+  } catch (error) {
+    console.error("RESUME CHECKOUT ERROR:", error);
+
+    return res.status(500).json({
+      message: "Unable to reopen payment session."
+    });
+  }
+};
+
+
+

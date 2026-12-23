@@ -1,0 +1,114 @@
+
+/* Main page */
+.payment-result {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+/* Confirmation card */
+.payment-result > h1,
+.payment-result > p,
+.payment-result > button,
+.payment-result > a {
+  position: relative;
+}
+
+.payment-result {
+  gap: 16px;
+}
+
+.payment-result h1 {
+  color: #123b72;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.payment-result p {
+  max-width: 480px;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+/* Buttons */
+.payment-result button {
+  width: 260px;
+  min-height: 48px;
+  border: none;
+  border-radius: 8px;
+  background: #123b72;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.payment-result button:hover:not(:disabled) {
+  background: #0b2b56;
+  transform: translateY(-2px);
+}
+
+.payment-result button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary link */
+.payment-result a {
+  width: 260px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid #123b72;
+  border-radius: 8px;
+  color: #123b72;
+  background: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.payment-result a:hover {
+  background: #eff6ff;
+}
+
+/* Error message */
+.payment-result .error-message {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .payment-result {
+    min-height: 70vh;
+    padding: 30px 16px;
+  }
+
+  .payment-result h1 {
+    font-size: 24px;
+  }
+
+  .payment-result p {
+    font-size: 14px;
+  }
+
+  .payment-result button,
+  .payment-result a {
+    width: 100%;
+    max-width: 320px;
+  }
+}
