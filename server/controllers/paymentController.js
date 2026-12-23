@@ -1,6 +1,8 @@
+
 const stripe = require("../config/stripe");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
+const StripeEvent = require("../models/StripeEvent");
 const mongoose = require("mongoose");
 
 exports.createCheckoutSession = async (req, res) => {
@@ -276,10 +278,9 @@ exports.cancelCheckoutSession = async (req, res) => {
 
 exports.stripeWebhook = async (req, res) => {
   const signature = req.headers["stripe-signature"];
-
   let event;
 
-  // 1. Verify that the webhook request came from Stripe
+  // 1. Verify Stripe signature
   try {
     event = stripe.webhooks.constructEvent(
       req.body,
@@ -288,116 +289,117 @@ exports.stripeWebhook = async (req, res) => {
     );
   } catch (error) {
     console.error("STRIPE WEBHOOK SIGNATURE ERROR:", error.message);
-
-    return res.status(400).send(
-      `Webhook Error: ${error.message}`
-    );
+    return res.status(400).send(`Webhook Error: ${error.message}`);
   }
+
+  const session = await mongoose.startSession();
 
   try {
-    // 2. Handle successful checkout
-    if (event.type === "checkout.session.completed") {
-      const session = event.data.object;
+    await session.withTransaction(async () => {
 
-      // Only mark the order paid when Stripe confirms payment
-      if (session.payment_status !== "paid") {
-        return res.status(200).json({ received: true });
+      // 2. Check whether this event was already processed
+      const existingEvent = await StripeEvent.findOne({
+        eventId: event.id
+      }).session(session);
+
+      if (existingEvent) {
+        console.log("Duplicate Stripe event:", event.id);
+        return;
       }
 
-      const orderId = session.metadata?.orderId;
+      // 3. Handle successful payment
+      if (event.type === "checkout.session.completed") {
+        const checkoutSession = event.data.object;
 
-      if (!orderId) {
-        console.error("Order ID missing in Stripe metadata.");
-        return res.status(200).json({ received: true });
-      }
+        if (checkoutSession.payment_status === "paid") {
+          const order = await Order.findOne({
+            _id: checkoutSession.metadata?.orderId,
+            stripeSessionId: checkoutSession.id
+          }).session(session);
 
-      const order = await Order.findOne({
-        _id: orderId,
-        stripeSessionId: session.id
-      });
+          if (order && order.paymentStatus === "Pending") {
+            order.paymentStatus = "Paid";
+            order.status = "Processing";
+            order.stripePaymentIntentId =
+              checkoutSession.payment_intent || "";
 
-      if (!order) {
-        console.error("Matching JRE order not found.");
-        return res.status(200).json({ received: true });
-      }
+            await order.save({ session });
 
-      // 3. Prevent duplicate webhook processing
-      if (order.paymentStatus !== "Paid") {
-        order.paymentStatus = "Paid";
-        order.status = "Processing";
-        order.stripePaymentIntentId =
-          session.payment_intent || "";
-
-        await order.save();
-
-        console.log(
-          `JRE Order ${order.orderNumber} payment successful.`
-        );
-      }
-    }
-
-
-
-    // Handle expired or failed Stripe sessions
-if (
-  event.type === "checkout.session.expired" ||
-  event.type === "checkout.session.async_payment_failed"
-) {
-  const session = event.data.object;
-  const orderId = session.metadata?.orderId;
-
-  if (!orderId) {
-    console.log("Order ID missing from Stripe session.");
-    return res.status(200).json({ received: true });
-  }
-
-  // Update only a pending order
-  const order = await Order.findOneAndUpdate(
-    {
-      _id: orderId,
-      stripeSessionId: session.id,
-      paymentStatus: "Pending",
-      status: "Pending"
-    },
-    {
-      $set: {
-        paymentStatus: "Failed",
-        status: "Cancelled"
-      }
-    },
-    { new: true }
-  );
-
-  if (order) {
-    // Restore reserved stock
-    for (const item of order.items) {
-      await Product.findByIdAndUpdate(
-        item.productId,
-        {
-          $inc: { stock: item.quantity }
+            console.log(
+              `JRE Order ${order.orderNumber} payment successful.`
+            );
+          }
         }
+      }
+
+      // 4. Handle expired or failed payment sessions
+      if (
+        event.type === "checkout.session.expired" ||
+        event.type === "checkout.session.async_payment_failed"
+      ) {
+        const checkoutSession = event.data.object;
+
+        const order = await Order.findOneAndUpdate(
+          {
+            _id: checkoutSession.metadata?.orderId,
+            stripeSessionId: checkoutSession.id,
+            paymentStatus: "Pending",
+            status: "Pending"
+          },
+          {
+            $set: {
+              paymentStatus: "Failed",
+              status: "Cancelled"
+            }
+          },
+          {
+            session,
+            returnDocument: "after"
+          }
+        );
+
+        if (order) {
+          // 5. Restore stock inside the same transaction
+          for (const item of order.items) {
+            await Product.findByIdAndUpdate(
+              item.productId,
+              {
+                $inc: { stock: item.quantity }
+              },
+              { session }
+            );
+          }
+
+          console.log(
+            `Stock restored for order ${order.orderNumber}`
+          );
+        }
+      }
+
+      // 6. Record event only after successful processing
+      await StripeEvent.create(
+        [{
+          eventId: event.id,
+          eventType: event.type
+        }],
+        { session }
       );
-    }
-
-    console.log(
-      `Stock restored for order ${order.orderNumber}`
-    );
-  } else {
-    console.log(
-      "Order already processed or not eligible for stock restoration."
-    );
-  }
-}
-
+    });
 
     return res.status(200).json({ received: true });
 
   } catch (error) {
+    // A concurrent duplicate may hit the unique eventId index
+    if (error.code === 11000) {
+      console.log("Duplicate Stripe event ignored:", event.id);
+      return res.status(200).json({ received: true });
+    }
+
     console.error("STRIPE WEBHOOK PROCESSING ERROR:", error);
 
-    // Non-2xx response makes Stripe retry the event
-    return res.status(500).json({
-      received: false
-    });
+    return res.status(500).json({ received: false });
+
+  } finally {
+    await session.endSession();
   }
 };
