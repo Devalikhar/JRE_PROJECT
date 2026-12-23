@@ -108,6 +108,7 @@ const handleResumePayment = async () => {
           </p>
 
           <button
+          type="button"
             onClick={handleCancel}
             disabled={loading || !orderId}
           >
@@ -115,6 +116,7 @@ const handleResumePayment = async () => {
           </button>
 
          <button
+         type="button"
             onClick={handleResumePayment}
             disabled={loading || !orderId}
           >
