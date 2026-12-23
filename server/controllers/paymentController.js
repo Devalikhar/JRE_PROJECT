@@ -168,7 +168,7 @@ console.log(
         `${process.env.FRONTEND_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
 
       cancel_url:
-        `${process.env.FRONTEND_URL}/payment-cancel`
+  `${process.env.FRONTEND_URL}/payment-cancel?orderId=${order._id}`
     });
 
     // 8. Save Stripe session ID in MongoDB
@@ -207,6 +207,65 @@ console.log(
 };
 
 
+
+
+
+
+
+exports.cancelCheckoutSession = async (req, res) => {
+  try {
+    const { orderId } = req.body;
+
+    if (!orderId || !mongoose.Types.ObjectId.isValid(orderId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid order ID."
+      });
+    }
+
+    const order = await Order.findOne({
+      _id: orderId,
+      userId: req.user._id,
+      paymentMethod: "Stripe",
+      paymentStatus: "Pending",
+      status: "Pending"
+    });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Pending order not found."
+      });
+    }
+
+    if (!order.stripeSessionId) {
+      return res.status(400).json({
+        success: false,
+        message: "Stripe session not found."
+      });
+    }
+
+    // Expire the Stripe Checkout Session.
+    // Stripe will send checkout.session.expired to your webhook.
+    const session = await stripe.checkout.sessions.expire(
+      order.stripeSessionId
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Checkout session cancelled.",
+      sessionStatus: session.status
+    });
+
+  } catch (error) {
+    console.error("CANCEL CHECKOUT ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Unable to cancel checkout session."
+    });
+  }
+};
 
 
 
@@ -274,8 +333,7 @@ exports.stripeWebhook = async (req, res) => {
 
 
 
-    // 4. Handle expired or asynchronously failed sessions
-      // Handle expired or asynchronously failed sessions
+    // Handle expired or failed Stripe sessions
 if (
   event.type === "checkout.session.expired" ||
   event.type === "checkout.session.async_payment_failed"
@@ -283,37 +341,46 @@ if (
   const session = event.data.object;
   const orderId = session.metadata?.orderId;
 
-  if (orderId) {
-    // Update order only if it is still Pending
-    const order = await Order.findOneAndUpdate(
-      {
-        _id: orderId,
-        stripeSessionId: session.id,
-        paymentStatus: "Pending",
-        status: "Pending"
-      },
-      {
-        $set: {
-          paymentStatus: "Failed",
-          status: "Cancelled"
-        }
-      },
-      { new: true }
-    );
+  if (!orderId) {
+    console.log("Order ID missing from Stripe session.");
+    return res.status(200).json({ received: true });
+  }
 
-    if (order) {
-      // Restore reserved product stock
-      for (const item of order.items) {
-        await Product.findByIdAndUpdate(
-          item.productId,
-          { $inc: { stock: item.quantity } }
-        );
+  // Update only a pending order
+  const order = await Order.findOneAndUpdate(
+    {
+      _id: orderId,
+      stripeSessionId: session.id,
+      paymentStatus: "Pending",
+      status: "Pending"
+    },
+    {
+      $set: {
+        paymentStatus: "Failed",
+        status: "Cancelled"
       }
+    },
+    { new: true }
+  );
 
-      console.log(`Stock restored for order ${order.orderNumber}.`);
-    } else {
-      console.log("Order already processed or not eligible.");
+  if (order) {
+    // Restore reserved stock
+    for (const item of order.items) {
+      await Product.findByIdAndUpdate(
+        item.productId,
+        {
+          $inc: { stock: item.quantity }
+        }
+      );
     }
+
+    console.log(
+      `Stock restored for order ${order.orderNumber}`
+    );
+  } else {
+    console.log(
+      "Order already processed or not eligible for stock restoration."
+    );
   }
 }
 
