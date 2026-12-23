@@ -171,6 +171,11 @@ console.log(
   `${process.env.FRONTEND_URL}/payment-cancel?orderId=${order._id}`
     });
 
+
+    console.log("STRIPE SESSION ID:", session.id);
+console.log("STRIPE CANCEL URL:", session.cancel_url);
+console.log("STRIPE SUCCESS URL:", session.success_url);
+
     // 8. Save Stripe session ID in MongoDB
     order.stripeSessionId = session.id;
     await order.save();
