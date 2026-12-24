@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate} from "react-router-dom";
+
 import {
   Heart,
   ShoppingCart,
@@ -8,7 +10,8 @@ import {
   ShieldCheck,
   ArrowLeft,
   CheckCircle2,
-  Package
+  Package,
+  ChevronRight
 } from "lucide-react";
 
 import { getItems, removeItem, addItem } from "../utils/store";
@@ -17,6 +20,7 @@ import "./Wishlist.css";
 export default function Wishlist() {
   const [products, setProducts] = useState([]);
   const [selectedIds, setSelectedIds] = useState([]);
+    const navigate = useNavigate();
 
   const getProductId = (product) => product._id || product.id;
 
@@ -87,7 +91,13 @@ export default function Wishlist() {
 
   return (
     <div className="wishlist-page">
-
+      <div>
+                <span onClick={() => navigate("/")}>Home</span>
+      
+                <ChevronRight size={15} />
+                <span>My Wishlist</span>
+              </div>
+      
       {/* Wishlist Header */}
       <div className="wishlist-heading">
         <div className="wishlist-title">

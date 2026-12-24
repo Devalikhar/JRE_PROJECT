@@ -3,11 +3,11 @@ const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema(
   {
-    legacyId: {
-      type: Number,
-      unique: true,
-      sparse: true
-    },
+    // legacyId: {
+    //   type: Number,
+    //   unique: true,
+    //   sparse: true
+    // },
     name: {
       type: String,
       required: true,

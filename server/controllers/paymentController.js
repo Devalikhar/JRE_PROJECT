@@ -173,7 +173,7 @@ console.log(
     });
 
 
-    console.log("STRIPE SESSION ID:", session.id);
+    console.log("STRIPE   ID:", session.id);
 console.log("STRIPE CANCEL URL:", session.cancel_url);
 console.log("STRIPE SUCCESS URL:", session.success_url);
 

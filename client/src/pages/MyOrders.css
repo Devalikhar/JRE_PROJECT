@@ -21,7 +21,6 @@
   font-size: 15px;
 }
 
-/* Table container */
 
 .orders-table-container {
   width: 100%;
@@ -31,7 +30,6 @@
   border-radius: 10px;
 }
 
-/* Table */
 
 .my-orders-table {
   width: 100%;
@@ -82,7 +80,6 @@
   white-space: nowrap;
 }
 
-/* Products */
 
 .table-products {
   display: flex;
@@ -119,7 +116,6 @@
   margin: 3px 0;
 }
 
-/* Payment */
 
 .payment-info {
   display: flex;
@@ -137,7 +133,6 @@
   color: #777;
 }
 
-/* Order status */
 
 .order-status {
   display: inline-block;
@@ -175,7 +170,6 @@
   color: #c0392b;
 }
 
-/* Address */
 
 .delivery-address {
   min-width: 170px;
@@ -184,7 +178,6 @@
   word-break: break-word;
 }
 
-/* Empty orders */
 
 .empty-orders {
   text-align: center;
@@ -220,7 +213,6 @@
   background: #1c2f69;
 }
 
-/* Responsive */
 
 @media (max-width: 768px) {
   .my-orders-page {
@@ -278,4 +270,197 @@
 .pagination-buttons span {
   font-size: 14px;
   font-weight: 600;
+}
+
+
+
+
+/* Breadcrumb */
+.orders-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 22px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.orders-breadcrumb span:first-child {
+  cursor: pointer;
+}
+
+.orders-breadcrumb span:first-child:hover {
+  color: #0873bd;
+}
+
+/* Hide mobile cards on desktop */
+.mobile-orders-list {
+  display: none;
+}
+
+/* MOBILE ORDER CARDS */
+@media (max-width: 768px) {
+
+  /* Hide desktop table */
+  .orders-table-container {
+    display: none;
+  }
+
+  /* Show mobile cards */
+  .mobile-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mobile-order-card {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .mobile-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mobile-order-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .mobile-label {
+    color: #8a96a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  .mobile-order-header strong {
+    font-size: 13px;
+    color: #263746;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-order-date {
+    margin-top: 9px;
+    font-size: 12px;
+    color: #777;
+  }
+
+  .mobile-order-products {
+    margin-top: 5px;
+    padding: 13px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mobile-order-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mobile-order-product img {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #f7f7f7;
+    border-radius: 7px;
+  }
+
+  .mobile-product-info {
+    min-width: 0;
+  }
+
+  .mobile-product-info strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #263746;
+  }
+
+  .mobile-product-info p {
+    margin: 4px 0 0;
+    color: #777;
+    font-size: 11px;
+  }
+
+  .mobile-order-details {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 5px 0;
+  }
+
+  .mobile-order-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .mobile-order-details span {
+    color: #8a96a5;
+    font-size: 11px;
+  }
+
+  .mobile-order-details strong {
+    color: #34445a;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+  }
+
+  .mobile-order-footer span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+  }
+
+  .mobile-order-footer strong {
+    font-size: 17px;
+    color: #0873bd;
+  }
+
+  /* Mobile pagination */
+  .pagination-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .pagination-container p {
+    font-size: 12px;
+  }
+
+  .pagination-buttons {
+    gap: 10px;
+  }
+
+  .pagination-buttons button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .pagination-buttons span {
+    font-size: 12px;
+  }
 }

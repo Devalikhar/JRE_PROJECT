@@ -4,7 +4,7 @@ import ProductCard from "../components/ProductCard";
 import { ShoppingBag, Trash2, Plus, Minus } from "lucide-react";
 import "./Cart.css";
 import { useNavigate } from "react-router-dom";
-
+import{ChevronRight} from "lucide-react";
 export default function AddToCart() {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
@@ -78,6 +78,14 @@ export default function AddToCart() {
 };
   return (
     <div className="cart-page">
+
+      <div>
+          <span onClick={() => navigate("/")}>Home</span>
+            
+            <ChevronRight size={15} />
+            <span>My Cart</span>
+        </div>
+            
       <div className="cart-header">
         <div>
           <h1>Shopping Cart</h1>

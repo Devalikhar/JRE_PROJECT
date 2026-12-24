@@ -359,7 +359,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: min(340px, 85vw);
+  width: 234px;
+  /* width: min(250px, 85vw); */
   height: 100vh;
   height: 100dvh;
   padding-bottom: 25px;
@@ -375,7 +376,7 @@
 
 .jre-drawer-header {
   min-height: 115px;
-  padding: 20px 17px;
+  padding: 10px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -432,7 +433,7 @@
 /* Drawer sections */
 
 .jre-drawer-section {
-  padding: 17px 18px 10px;
+  padding: 17px 10px 10px;
   border-bottom: 1px solid #edf0f4;
 }
 
@@ -662,6 +663,10 @@
   .jre-categorybar {
     display: none;
   }
+  /* Hide Wishlist and Cart icons from mobile navbar only */
+.jre-actions .nav-action {
+  display: none !important;
+}
 }
 
 /* SMALL MOBILE */

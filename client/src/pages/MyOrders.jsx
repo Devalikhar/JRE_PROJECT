@@ -100,122 +100,317 @@ export default function MyOrders() {
     );
   }
 
-  return (
-    <div className="my-orders-page">
+//   return (
+//     <div className="my-orders-page">
 
-     <div>
-          <span>Home</span>
-          <ChevronRight size={15} />
-          <span>My Orders</span>
-      </div>
-      <div className="my-orders-heading">
-        <h1>My Orders</h1>
-        <p>Track and manage your purchases.</p>
-      </div>
+//      <div>
+//           <span>Home</span>
+//           <ChevronRight size={15} />
+//           <span>My Orders</span>
+//       </div>
+//       <div className="my-orders-heading">
+//         <h1>My Orders</h1>
+//         <p>Track and manage your purchases.</p>
+//       </div>
 
  
-      <div className="orders-table-container">
-        <table className="my-orders-table">
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Order Date</th>
-              <th>Products</th>
-              <th>Total Amount</th>
-              <th>Payment</th>
-              <th>Order Status</th>
-              <th>Delivery Address</th>
-            </tr>
-          </thead>
+//       <div className="orders-table-container">
+//         <table className="my-orders-table">
+//           <thead>
+//             <tr>
+//               <th>Order ID</th>
+//               <th>Order Date</th>
+//               <th>Products</th>
+//               <th>Total Amount</th>
+//               <th>Payment</th>
+//               <th>Order Status</th>
+//               <th>Delivery Address</th>
+//             </tr>
+//           </thead>
 
-          <tbody>
-            {Array.isArray(orders) && orders.map((order) => (
-              <tr key={order._id}>
-                <td className="order-number">
-                  {order.orderNumber}
-                </td>
+//           <tbody>
+//             {Array.isArray(orders) && orders.map((order) => (
+//               <tr key={order._id}>
+//                 <td className="order-number">
+//                   {order.orderNumber}
+//                 </td>
 
-                <td>
-                  {new Date(order.createdAt).toLocaleDateString("en-IN")}
-                </td>
+//                 <td>
+//                   {new Date(order.createdAt).toLocaleDateString("en-IN")}
+//                 </td>
 
-                <td>
-                  <div className="table-products">
-                    {order.items.map((item, index) => (
-                      <div className="table-product" key={index}>
-                        <img
-                          src={item.image || "/placeholder.png"}
-                          alt={item.name}
-                        />
+//                 <td>
+//                   <div className="table-products">
+//                     {order.items.map((item, index) => (
+//                       <div className="table-product" key={index}>
+//                         <img
+//                           src={item.image || "/placeholder.png"}
+//                           alt={item.name}
+//                         />
 
-                        <div>
-                          <strong>{item.name}</strong>
-                          <p>Qty: {item.quantity}</p>
-                          <p>
-                            ₹{Number(item.price).toLocaleString("en-IN")} each
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </td>
+//                         <div>
+//                           <strong>{item.name}</strong>
+//                           <p>Qty: {item.quantity}</p>
+//                           <p>
+//                             ₹{Number(item.price).toLocaleString("en-IN")} each
+//                           </p>
+//                         </div>
+//                       </div>
+//                     ))}
+//                   </div>
+//                 </td>
 
-                <td className="order-total">
-                  ₹{Number(order.totalAmount).toLocaleString("en-IN")}
-                </td>
+//                 <td className="order-total">
+//                   ₹{Number(order.totalAmount).toLocaleString("en-IN")}
+//                 </td>
 
-                <td>
-                  <div className="payment-info">
-                    <strong>{order.paymentMethod}</strong>
-                    <span>{order.paymentStatus}</span>
-                  </div>
-                </td>
+//                 <td>
+//                   <div className="payment-info">
+//                     <strong>{order.paymentMethod}</strong>
+//                     <span>{order.paymentStatus}</span>
+//                   </div>
+//                 </td>
 
-                <td>
-                  <span
-                    className={`order-status ${order.status?.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {order.status}
-                  </span>
-                </td>
+//                 <td>
+//                   <span
+//                     className={`order-status ${order.status?.toLowerCase().replace(/\s+/g, "-")}`}
+//                   >
+//                     {order.status}
+//                   </span>
+//                 </td>
 
-                <td className="delivery-address">
-                  {order.customer?.address || "Address unavailable"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+//                 <td className="delivery-address">
+//                   {order.customer?.address || "Address unavailable"}
+//                 </td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       </div>
 
-             {/* PAGINATION */}
-      <div className="pagination-container">
-        <p>
-          Showing {orders.length} of {totalOrders} orders
-        </p>
+//              {/* PAGINATION */}
+//       <div className="pagination-container">
+//         <p>
+//           Showing {orders.length} of {totalOrders} orders
+//         </p>
 
-        <div className="pagination-buttons">
-          <button
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage((prev) => prev - 1)}
-          >
-            Previous
-          </button>
+//         <div className="pagination-buttons">
+//           <button
+//             disabled={currentPage === 1}
+//             onClick={() => setCurrentPage((prev) => prev - 1)}
+//           >
+//             Previous
+//           </button>
 
-          <span>
-            Page {currentPage} of {totalPages}
-          </span>
+//           <span>
+//             Page {currentPage} of {totalPages}
+//           </span>
 
-          <button
-            disabled={currentPage >= totalPages}
-            onClick={() => setCurrentPage((prev) => prev + 1)}
-          >
-            Next
-          </button>
-        </div>
-      </div>
+//           <button
+//             disabled={currentPage >= totalPages}
+//             onClick={() => setCurrentPage((prev) => prev + 1)}
+//           >
+//             Next
+//           </button>
+//         </div>
+//       </div>
 
 
+//     </div>
+//   );
+// }
+
+
+
+
+return (
+  <div className="my-orders-page">
+
+    {/* Breadcrumb */}
+    <div className="orders-breadcrumb">
+      <span onClick={() => navigate("/")}>Home</span>
+      <ChevronRight size={15} />
+      <span>My Orders</span>
     </div>
-  );
-}
+
+    {/* Heading */}
+    <div className="my-orders-heading">
+      <h1>My Orders</h1>
+      <p>Track and manage your purchases.</p>
+    </div>
+
+    {/* DESKTOP TABLE */}
+    <div className="orders-table-container">
+      <table className="my-orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Order Date</th>
+            <th>Products</th>
+            <th>Total Amount</th>
+            <th>Payment</th>
+            <th>Order Status</th>
+            <th>Delivery Address</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {orders.map((order) => (
+            <tr key={order._id}>
+              <td className="order-number">
+                {order.orderNumber}
+              </td>
+
+              <td>
+                {new Date(order.createdAt).toLocaleDateString("en-IN")}
+              </td>
+
+              <td>
+                <div className="table-products">
+                  {order.items.map((item, index) => (
+                    <div className="table-product" key={index}>
+                      <img
+                        src={item.image || "/placeholder.png"}
+                        alt={item.name}
+                      />
+                      <div>
+                        <strong>{item.name}</strong>
+                        <p>Qty: {item.quantity}</p>
+                        <p>
+                          ₹{Number(item.price).toLocaleString("en-IN")} each
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </td>
+
+              <td className="order-total">
+                ₹{Number(order.totalAmount).toLocaleString("en-IN")}
+              </td>
+
+              <td>
+                <div className="payment-info">
+                  <strong>{order.paymentMethod}</strong>
+                  <span>{order.paymentStatus}</span>
+                </div>
+              </td>
+
+              <td>
+                <span className={`order-status ${order.status?.toLowerCase().replace(/\s+/g, "-")}`}>
+                  {order.status}
+                </span>
+              </td>
+
+              <td className="delivery-address">
+                {order.customer?.address || "Address unavailable"}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {/* MOBILE ORDER CARDS */}
+    <div className="mobile-orders-list">
+      {orders.map((order) => (
+        <div className="mobile-order-card" key={order._id}>
+
+          {/* Card header */}
+          <div className="mobile-order-header">
+            <div>
+              <span className="mobile-label">ORDER ID</span>
+              <strong>{order.orderNumber}</strong>
+            </div>
+
+            <span className={`order-status ${order.status?.toLowerCase().replace(/\s+/g, "-")}`}>
+              {order.status}
+            </span>
+          </div>
+
+          <div className="mobile-order-date">
+            Order placed on{" "}
+            {new Date(order.createdAt).toLocaleDateString("en-IN")}
+          </div>
+
+          <div className="mobile-order-products">
+            {order.items.map((item, index) => (
+              <div className="mobile-order-product" key={index}>
+                <img
+                  src={item.image || "/placeholder.png"}
+                  alt={item.name}
+                />
+
+                <div className="mobile-product-info">
+                  <strong>{item.name}</strong>
+                  <p>Qty: {item.quantity}</p>
+                  <p>
+                    ₹{Number(item.price).toLocaleString("en-IN")} each
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Payment information */}
+          <div className="mobile-order-details">
+            {/* <div>
+              <span>Payment Method</span>
+              <strong>{order.paymentMethod}</strong>
+            </div> */}
+
+            {/* <div>
+              <span>Payment Status</span>
+              <strong>{order.paymentStatus}</strong>
+            </div> */}
+
+            <div>
+              <span>Delivery Address</span>
+              <strong>
+                {order.customer?.address || "Address unavailable"}
+              </strong>
+            </div>
+          </div>
+
+          {/* Total */}
+          <div className="mobile-order-footer">
+            <span>Total Amount</span>
+            <strong>
+              ₹{Number(order.totalAmount).toLocaleString("en-IN")}
+            </strong>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    {/* PAGINATION - SHARED */}
+    <div className="pagination-container">
+      <p>
+        Showing {orders.length} of {totalOrders} orders
+      </p>
+
+      <div className="pagination-buttons">
+        <button
+          disabled={currentPage === 1}
+          onClick={() => setCurrentPage((prev) => prev - 1)}
+        >
+          Previous
+        </button>
+
+        <span>
+          Page {currentPage} of {totalPages}
+        </span>
+
+        <button
+          disabled={currentPage >= totalPages}
+          onClick={() => setCurrentPage((prev) => prev + 1)}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+  </div>
+)
+};

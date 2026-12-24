@@ -312,7 +312,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="jre-mobile-drawer"
         >
-          {menuOpen ? <X size={0} /> : <Menu size={26} />}
+          {menuOpen ? <X size={0}/> : <Menu size={26} />}
         </button>
 
       </div>
@@ -414,10 +414,10 @@ export default function Navbar() {
                         My Orders
                       </Link>
 
-                      <Link to="/delete-account" onClick={closeMenu}>
+                      {/* <Link to="/delete-account" onClick={closeMenu}>
                         <UserRoundX size={19} />
                         Delete Account
-                      </Link>
+                      </Link> */}
                     </>
                   )}
 

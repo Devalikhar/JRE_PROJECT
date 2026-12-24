@@ -1,6 +1,5 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { products as staticProducts } from "../data/products";
 
 import {
   ChevronRight,
@@ -40,58 +39,38 @@ useEffect(() => {
       setLoading(true);
       setError("");
 
-      // First check whether the product exists in products.js
-      const staticProduct = staticProducts.find(
-        (item) => String(item.id) === String(id)
-      );
+      // Fetch product and all products directly from MongoDB for consistent _id
+      const [productResponse, allResponse] = await Promise.all([
+        fetch(`${import.meta.env.VITE_API_URL}/api/products/${id}`),
+        fetch(`${import.meta.env.VITE_API_URL}/api/products`),
+      ]);
 
-      // Fetch admin-added products
-      const allResponse = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/products`
-      );
+      const [productData, allData] = await Promise.all([
+        productResponse.json(),
+        allResponse.json(),
+      ]);
 
-      const allData = await allResponse.json();
+      if (!productResponse.ok) {
+        throw new Error(productData.message || "Product not found");
+      }
 
       if (!allResponse.ok) {
         throw new Error("Failed to load products");
       }
 
+      const currentProduct = productData.product;
       const dbProducts = allData.products || [];
 
-      if (staticProduct) {
-        setProduct(staticProduct);
-        setAllProducts([...staticProducts, ...dbProducts]);
+      setProduct(currentProduct);
+      setAllProducts(dbProducts);
 
-        setActiveImage(
-          staticProduct.image?.length
-            ? staticProduct.image[0]
-            : staticProduct.image || staticProduct.imageUrl || ""
-        );
-      } else {
-        // Product is from MongoDB
-        const productResponse = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/products/${id}`
-        );
-
-        const productData = await productResponse.json();
-
-        if (!productResponse.ok) {
-          throw new Error(
-            productData.message || "Product not found"
-          );
-        }
-
-        const currentProduct = productData.product;
-
-        setProduct(currentProduct);
-        setAllProducts([...staticProducts, ...dbProducts]);
-
-        setActiveImage(
-          currentProduct.images?.length
-            ? currentProduct.images[0]
-            : currentProduct.image || ""
-        );
-      }
+      setActiveImage(
+        currentProduct.images?.length
+          ? currentProduct.images[0]
+          : Array.isArray(currentProduct.image)
+          ? currentProduct.image[0] || ""
+          : currentProduct.image || currentProduct.imageUrl || ""
+      );
 
       setActiveTab("description");
     } catch (err) {
@@ -124,10 +103,8 @@ const productImages = Array.isArray(product?.image)
     ? allProducts
         .filter(
           (item) =>
-        //    
-        item._id !== product._id &&
-item.id !== product.id &&
-item.category === product.category
+            String(item._id) !== String(product._id) &&
+            item.category === product.category
         )
         .slice(0, 4)
     : [];
@@ -472,4 +449,3 @@ item.category === product.category
     </main>
   );
 }
-

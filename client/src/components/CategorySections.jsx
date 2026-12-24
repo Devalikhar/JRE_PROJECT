@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { products as staticProducts } from "../data/products";
 import ProductCard from "./ProductCard";
 import "./CategorySections.css";
 import { ProductsSkeleton } from "./skeletons/Skeletons";
@@ -49,8 +48,8 @@ export default function CategorySections() {
     fetchProducts();
   }, []);
 
-  // Combine static products and admin-added products
-  const allProducts = [...staticProducts, ...dbProducts];
+  // Use only MongoDB products for consistent _id across all screens
+  const allProducts = dbProducts;
 
   if (loading) {
       return <ProductsSkeleton count={8} />;

@@ -164,7 +164,9 @@ export default function Profile() {
 
         {/* Breadcrumb */}
         <div className="profile-breadcrumb">
-          <span>Home</span>
+          {/* <span>Home</span> */}
+                <span onClick={() => navigate("/")}>Home</span>
+
           <ChevronRight size={15} />
           <span>My Account</span>
         </div>
