@@ -295,7 +295,6 @@
   cursor: pointer;
 }
 
-/* Responsive */
 
 @media (max-width: 700px) {
   .checkout-page {
@@ -358,70 +357,54 @@
 }
 
 
-/* Payment Section */
 
-.checkout-page .checkout-payment {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  gap: 12px;
-  padding: 15px;
-  box-sizing: border-box;
-  background: #f8faff;
-  border: 1px solid #e4eaf5;
-  border-radius: 8px;
-}
+/* Mobile Only Payment Styling */
 
-.checkout-page .checkout-payment > strong {
-  display: block;
-  font-size: 14px;
-  color: #334155;
-  margin: 0;
-}
+@media (max-width: 700px) {
 
-/* Payment Option */
+  .checkout-payment {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 12px;
+    padding: 12px;
+  }
 
-.checkout-page .payment-option {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  gap: 12px;
-  padding: 14px;
-  margin: 0;
-  background: #fff;
-  border: 1px solid #dbe2ec;
-  border-radius: 8px;
-  cursor: pointer;
-}
+  .checkout-payment > strong {
+    font-size: 14px;
+    margin-bottom: 3px;
+  }
 
-.checkout-page .payment-option:has(input:checked) {
-  border-color: #2563eb;
-  background: #f0f6ff;
-}
+  .payment-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 10px;
+    padding: 12px;
+    margin: 0;
+  }
 
-.checkout-page .payment-option input {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  accent-color: #2563eb;
-}
+  .payment-option input {
+    flex-shrink: 0;
+  }
 
-.checkout-page .payment-option div {
-  flex: 1;
-  min-width: 0;
-}
+  .payment-option div {
+    flex: 1;
+    min-width: 0;
+  }
 
-.checkout-page .payment-option strong {
-  font-size: 13px;
-  color: #334155;
-}
+  .payment-option strong {
+    font-size: 13px;
+  }
 
-.checkout-page .payment-option p {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #64748b;
-  margin: 5px 0 0;
-  overflow-wrap: anywhere;
+  .payment-option p {
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
 }
