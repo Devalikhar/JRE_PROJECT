@@ -57,3 +57,132 @@ exports.getMyAssignedOrders = async (req, res) => {
     });
   }
 };
+
+
+
+
+// DELIVERY MANAGER: UPDATE DELIVERY STATUS
+exports.updateDeliveryStatus = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const { deliveryStatus, note } = req.body;
+
+    // 1. Validate requested status
+    const allowedStatuses = [
+      "Received at Center",
+      "Out for Delivery",
+      "Delivered",
+      "Delivery Failed",
+      "Returned",
+    ];
+
+    if (!allowedStatuses.includes(deliveryStatus)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid delivery status",
+      });
+    }
+
+    // 2. Verify manager's delivery center
+    const center = await DeliveryCenter.findOne({
+      _id: req.user.deliveryCenterId,
+      managerId: req.user._id,
+      isActive: true,
+    });
+
+    if (!center) {
+      return res.status(403).json({
+        success: false,
+        message: "Your delivery center is not active or assigned",
+      });
+    }
+
+    // 3. Find order belonging to this center only
+    const order = await Order.findOne({
+      _id: orderId,
+      deliveryCenterId: center._id,
+    });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found in your delivery center",
+      });
+    }
+
+    // 4. Define valid status transitions
+    const statusTransitions = {
+      "Assigned to Center": ["Received at Center"],
+      "Received at Center": ["Out for Delivery"],
+      "Out for Delivery": ["Delivered", "Delivery Failed"],
+      "Delivery Failed": ["Out for Delivery", "Returned"],
+      "Delivered": [],
+      "Returned": [],
+    };
+
+    const currentStatus = order.deliveryStatus;
+
+    if (
+      !statusTransitions[currentStatus] ||
+      !statusTransitions[currentStatus].includes(deliveryStatus)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: `Cannot change delivery status from ${currentStatus} to ${deliveryStatus}`,
+      });
+    }
+
+    // 5. Update order and tracking history
+    const updatedOrder = await Order.findOneAndUpdate(
+      {
+        _id: order._id,
+        deliveryCenterId: center._id,
+        deliveryStatus: currentStatus,
+      },
+      {
+        $set: {
+          deliveryStatus,
+          ...(deliveryStatus === "Delivered" && {
+            status: "Delivered",
+          }),
+        },
+        $push: {
+          trackingHistory: {
+            status: deliveryStatus,
+            note: note?.trim() || `Delivery status updated to ${deliveryStatus}`,
+            updatedBy: req.user._id,
+            updatedAt: new Date(),
+          },
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+    if (!updatedOrder) {
+      return res.status(409).json({
+        success: false,
+        message: "Order status was changed by another request. Please refresh.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Delivery status updated successfully",
+      order: updatedOrder,
+    });
+
+  } catch (error) {
+    console.error("Update delivery status error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update delivery status",
+      error: error.message,
+    });
+  }
+};
+
+

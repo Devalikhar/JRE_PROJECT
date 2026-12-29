@@ -100,6 +100,28 @@ export default function MyOrders() {
     );
   }
 
+
+
+  const getCustomerOrderStatus = (order) => {
+  if (
+    order.deliveryStatus &&
+    order.deliveryStatus !== "Not Assigned"
+  ) {
+    return order.deliveryStatus;
+  }
+
+  return order.status;
+};
+
+const formatTrackingDate = (date) => {
+  return new Date(date).toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+};
 //   return (
 //     <div className="my-orders-page">
 
@@ -296,11 +318,49 @@ return (
                 </div>
               </td>
 
-              <td>
+              {/* <td>
                 <span className={`order-status ${order.status?.toLowerCase().replace(/\s+/g, "-")}`}>
                   {order.status}
                 </span>
-              </td>
+              </td> */}
+
+
+
+              <td>
+  <span
+    className={`order-status ${getCustomerOrderStatus(order)?.toLowerCase().replace(/\s+/g, "-")}`}
+  >
+    {getCustomerOrderStatus(order)}
+  </span>
+
+  <details className="order-tracking">
+    <summary>Track Order</summary>
+
+    <div className="tracking-timeline">
+      {order.trackingHistory?.length > 0 ? (
+        order.trackingHistory.map((item, index) => (
+          <div className="tracking-item" key={item._id || index}>
+            <div className="tracking-dot"></div>
+
+            <div className="tracking-content">
+              <strong>{item.status}</strong>
+
+              <p>{item.note}</p>
+
+              <span>
+                {formatTrackingDate(item.updatedAt)}
+              </span>
+            </div>
+          </div>
+        ))
+      ) : (
+        <p className="no-tracking">
+          Tracking information is not available yet.
+        </p>
+      )}
+    </div>
+  </details>
+</td>
 
               <td className="delivery-address">
                 {order.customer?.address || "Address unavailable"}
@@ -323,15 +383,52 @@ return (
               <strong>{order.orderNumber}</strong>
             </div>
 
-            <span className={`order-status ${order.status?.toLowerCase().replace(/\s+/g, "-")}`}>
+            {/* <span className={`order-status ${order.status?.toLowerCase().replace(/\s+/g, "-")}`}>
               {order.status}
-            </span>
+            </span> */}
+
+            <span
+  className={`order-status ${getCustomerOrderStatus(order)?.toLowerCase().replace(/\s+/g, "-")}`}
+>
+  {getCustomerOrderStatus(order)}
+</span>
           </div>
 
           <div className="mobile-order-date">
             Order placed on{" "}
             {new Date(order.createdAt).toLocaleDateString("en-IN")}
           </div>
+
+
+
+          {/* Delivery Tracking */}
+<details className="order-tracking mobile-tracking">
+  <summary>Track Order</summary>
+
+  <div className="tracking-timeline">
+    {order.trackingHistory?.length > 0 ? (
+      order.trackingHistory.map((item, index) => (
+        <div className="tracking-item" key={item._id || index}>
+          <div className="tracking-dot"></div>
+
+          <div className="tracking-content">
+            <strong>{item.status}</strong>
+
+            <p>{item.note}</p>
+
+            <span>
+              {formatTrackingDate(item.updatedAt)}
+            </span>
+          </div>
+        </div>
+      ))
+    ) : (
+      <p className="no-tracking">
+        Tracking information is not available yet.
+      </p>
+    )}
+  </div>
+</details>
 
           <div className="mobile-order-products">
             {order.items.map((item, index) => (
