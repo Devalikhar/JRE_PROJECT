@@ -30,9 +30,15 @@ const userSchema = new mongoose.Schema(
                                                 "user",
                                                 "admin",
                                                 "superadmin",
-                                               
+                                                "deliveryManager"
                                     ],
                                     default: "user"
+                        },
+                        deliveryCenterId: {
+                                    type: mongoose.Schema.Types.ObjectId,
+                                    ref: "DeliveryCenter",
+                                    default: null
+
                         },
                         isActive: {
                                     type: Boolean,

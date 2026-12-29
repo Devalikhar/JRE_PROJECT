@@ -8,6 +8,7 @@ const {
   getMyOrders,
   updateOrderStatus,
   deleteOrder,
+  assignDeliveryCenter
 } = require("../controllers/orderController");
 
 // Middlewares
@@ -65,6 +66,14 @@ router.put(
   updateOrderStatus
 );
 
+
+// Assign order to delivery center
+router.put(
+  "/:id/assign-center",
+  authMiddleware,
+  adminMiddleware,
+  assignDeliveryCenter
+);
 
 // ======================================
 // SUPERADMIN ONLY ROUTES

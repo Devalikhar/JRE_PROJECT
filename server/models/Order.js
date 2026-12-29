@@ -49,6 +49,53 @@ const orderSchema = new mongoose.Schema(
       default: "Pending",
     },
 
+
+    // NEW: Delivery center assigned to this order
+    deliveryCenterId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "DeliveryCenter",
+      default: null,
+    },
+
+    // NEW: Separate delivery progress
+    deliveryStatus: {
+      type: String,
+      enum: [
+        "Not Assigned",
+        "Assigned to Center",
+        "Received at Center",
+        "Out for Delivery",
+        "Delivered",
+        "Delivery Failed",
+        "Returned",
+      ],
+      default: "Not Assigned",
+    },
+
+    // NEW: Complete delivery tracking history
+    trackingHistory: [
+      {
+        status: {
+          type: String,
+          required: true,
+        },
+
+        note: {
+          type: String,
+          default: "",
+        },
+
+        updatedBy: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User",
+        },
+
+        updatedAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
     status: {
       type: String,
       enum: ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"],

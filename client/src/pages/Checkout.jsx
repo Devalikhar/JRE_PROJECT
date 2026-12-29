@@ -32,6 +32,7 @@ const products = JSON.parse(
   const [address, setAddress] = useState("");
   const [loading, setLoading] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("COD");
+  const [errors, setErrors] = useState({});
   // Handle customer input changes
   const handleCustomerChange = (e) => {
     const { name, value } = e.target;
@@ -40,6 +41,12 @@ const products = JSON.parse(
       ...prev,
       [name]: value,
     }));
+
+
+     setErrors((prev) => ({
+    ...prev,
+    [name]: "",
+  }));
   };
 
   // Get only one image URL
@@ -172,7 +179,43 @@ const products = JSON.parse(
 //       setLoading(false);
 //     }
 //   };
+const validateForm = () => {
+  const newErrors = {};
 
+  // Name validation
+  if (!customer.name.trim()) {
+    newErrors.name = "Full name is required";
+  } else if (!/^[a-zA-Z\s]{3,50}$/.test(customer.name.trim())) {
+    newErrors.name = "Enter a valid name (3-50 characters)";
+  }
+
+  // Email validation
+  if (!customer.email.trim()) {
+    newErrors.email = "Email is required";
+  } else if (
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim())
+  ) {
+    newErrors.email = "Enter a valid email address";
+  }
+
+  // Phone validation
+  if (!customer.phone.trim()) {
+    newErrors.phone = "Phone number is required";
+  } else if (!/^[6-9]\d{9}$/.test(customer.phone.trim())) {
+    newErrors.phone = "Enter a valid 10-digit mobile number";
+  }
+
+  // Address validation
+  if (!address.trim()) {
+    newErrors.address = "Delivery address is required";
+  } else if (address.trim().length < 10) {
+    newErrors.address = "Address must contain at least 10 characters";
+  }
+
+  setErrors(newErrors);
+
+  return Object.keys(newErrors).length === 0;
+};
 
 
 

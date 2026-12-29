@@ -9,6 +9,10 @@ const authorizeRoles = (...allowedRoles) => {
       });
     }
 
+    // TEMPORARY DEBUGGING
+    console.log("Logged-in user role:", req.user.role);
+    console.log("Allowed roles:", allowedRoles);
+    
     // Check authorization
     if (!allowedRoles.includes(req.user.role)) {
       return res.status(403).json({

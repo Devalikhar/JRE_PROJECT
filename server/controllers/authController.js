@@ -367,7 +367,7 @@ await user.save();
 console.log("OTP SAVED:", !!user.resetPasswordOTP);
 console.log("OTP EXPIRY:", user.resetPasswordOTPExpiry);
 
-    await sendOTPEmail(user.email,otp);
+    await sendOTPEmail(user.email,otp,"forgot");
 
     return res.status(200).json({
       message:"If the email exists, an OTP has been sent.",

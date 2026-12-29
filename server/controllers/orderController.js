@@ -1,7 +1,7 @@
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const mongoose = require("mongoose");
-
+const DeliveryCenter = require("../models/DeliveryCenter");
 
 exports.createOrder = async (req, res) => {
 
@@ -143,7 +143,7 @@ exports.getAllOrders = async (req, res) => {
   }
 };
 
-// // UPDATE ORDER STATUS
+// UPDATE ORDER STATUS
 exports.updateOrderStatus = async (req, res) => {
   try {
     const { status } = req.body;
@@ -256,3 +256,85 @@ exports.getMyOrders = async (req, res) => {
   }
 };
 
+
+
+
+// ASSIGN ORDER TO DELIVERY CENTER
+exports.assignDeliveryCenter = async (req, res) => {
+  try {
+    const { deliveryCenterId } = req.body;
+    const { id } = req.params;
+
+    // 1. Validate IDs
+    if (
+      !mongoose.Types.ObjectId.isValid(id) ||
+      !mongoose.Types.ObjectId.isValid(deliveryCenterId)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid order ID or delivery center ID",
+      });
+    }
+
+    // 2. Find order
+    const order = await Order.findById(id);
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    // 3. Prevent assignment of completed or cancelled orders
+    if (["Delivered", "Cancelled"].includes(order.status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Cannot assign a delivered or cancelled order",
+      });
+    }
+
+    // 4. Find active delivery center
+    const center = await DeliveryCenter.findOne({
+      _id: deliveryCenterId,
+      isActive: true,
+    });
+
+    if (!center) {
+      return res.status(404).json({
+        success: false,
+        message: "Active delivery center not found",
+      });
+    }
+
+    // 5. Assign center to order
+    order.deliveryCenterId = center._id;
+    order.deliveryStatus = "Assigned to Center";
+
+    // 6. Add tracking history
+    order.trackingHistory.push({
+      status: "Assigned to Center",
+      note: `Order assigned to ${center.centerName}`,
+      updatedBy: req.user._id,
+      updatedAt: new Date(),
+    });
+
+    // 7. Save order
+    await order.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Order assigned to delivery center successfully",
+      order,
+    });
+
+  } catch (error) {
+    console.error("Assign delivery center error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to assign delivery center",
+      error: error.message,
+    });
+  }
+};

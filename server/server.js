@@ -15,6 +15,11 @@ const {
   stripeWebhook
 } = require("./controllers/paymentController");
 
+
+const deliveryCenterRoutes = require("./routes/deliveryCenterRoutes");
+
+const deliveryRoutes = require("./routes/deliveryRoutes");
+
 const app = express();
 
 app.use(cors());
@@ -36,6 +41,9 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/admin",adminRoutes);
+app.use("/api/delivery-centers",deliveryCenterRoutes);
+app.use("/api/delivery", deliveryRoutes);
 
 connectDB();
 
