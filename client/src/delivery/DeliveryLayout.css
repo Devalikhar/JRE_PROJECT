@@ -1,0 +1,42 @@
+.delivery-layout {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.delivery-content {
+  min-height: calc(100vh - 20px);
+}
+
+.delivery-mobile-header {
+  display: none;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  background: #173b70;
+  color: white;
+}
+
+.delivery-mobile-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.delivery-mobile-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+
+
+@media (max-width: 768px) {
+  .delivery-mobile-header {
+    display: flex;
+  }
+
+  .delivery-content {
+    padding: 16px;
+  }
+}

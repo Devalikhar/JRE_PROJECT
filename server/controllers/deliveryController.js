@@ -1,5 +1,6 @@
 const Order = require("../models/Order");
 const DeliveryCenter = require("../models/DeliveryCenter");
+const User = require("../models/User");
 
 // GET ORDERS ASSIGNED TO LOGGED-IN DELIVERY MANAGER
 exports.getMyAssignedOrders = async (req, res) => {
@@ -62,12 +63,12 @@ exports.getMyAssignedOrders = async (req, res) => {
 
 
 // DELIVERY MANAGER: UPDATE DELIVERY STATUS
+
 exports.updateDeliveryStatus = async (req, res) => {
   try {
     const { orderId } = req.params;
     const { deliveryStatus, note } = req.body;
 
-    // 1. Validate requested status
     const allowedStatuses = [
       "Received at Center",
       "Out for Delivery",
@@ -83,7 +84,7 @@ exports.updateDeliveryStatus = async (req, res) => {
       });
     }
 
-    // 2. Verify manager's delivery center
+    // Verify delivery manager's assigned center
     const center = await DeliveryCenter.findOne({
       _id: req.user.deliveryCenterId,
       managerId: req.user._id,
@@ -97,7 +98,7 @@ exports.updateDeliveryStatus = async (req, res) => {
       });
     }
 
-    // 3. Find order belonging to this center only
+    // Find order assigned to this center
     const order = await Order.findOne({
       _id: orderId,
       deliveryCenterId: center._id,
@@ -110,7 +111,7 @@ exports.updateDeliveryStatus = async (req, res) => {
       });
     }
 
-    // 4. Define valid status transitions
+    // Valid delivery status transitions
     const statusTransitions = {
       "Assigned to Center": ["Received at Center"],
       "Received at Center": ["Out for Delivery"],
@@ -132,7 +133,16 @@ exports.updateDeliveryStatus = async (req, res) => {
       });
     }
 
-    // 5. Update order and tracking history
+    // Map delivery status to general order status
+    const orderStatusMap = {
+      "Received at Center": "Processing",
+      "Out for Delivery": "Shipped",
+      "Delivered": "Delivered",
+      "Delivery Failed": "Shipped",
+      "Returned": "Returned",
+    };
+
+    // Update order only if its previous delivery status is unchanged
     const updatedOrder = await Order.findOneAndUpdate(
       {
         _id: order._id,
@@ -141,15 +151,15 @@ exports.updateDeliveryStatus = async (req, res) => {
       },
       {
         $set: {
-          deliveryStatus,
-          ...(deliveryStatus === "Delivered" && {
-            status: "Delivered",
-          }),
+          deliveryStatus: deliveryStatus,
+          status: orderStatusMap[deliveryStatus],
         },
         $push: {
           trackingHistory: {
             status: deliveryStatus,
-            note: note?.trim() || `Delivery status updated to ${deliveryStatus}`,
+            note:
+              note?.trim() ||
+              `Delivery status updated to ${deliveryStatus}`,
             updatedBy: req.user._id,
             updatedAt: new Date(),
           },
@@ -186,3 +196,46 @@ exports.updateDeliveryStatus = async (req, res) => {
 };
 
 
+
+
+
+// DELIVERY MANAGER: GET MY PROFILE
+
+exports.getMyDeliveryProfile = async (req, res) => {
+  try {
+    const manager = await User.findById(req.user._id)
+      .select("name email phone role deliveryCenterId isActive createdAt")
+      .populate(
+        "deliveryCenterId",
+        "centerName centerCode city"
+      );
+
+    if (!manager) {
+      return res.status(404).json({
+        success: false,
+        message: "Delivery manager not found",
+      });
+    }
+
+    if (manager.role !== "deliveryManager") {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Delivery manager profile fetched successfully",
+      manager,
+    });
+
+  } catch (error) {
+    console.error("Get delivery manager profile error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch delivery manager profile",
+    });
+  }
+};

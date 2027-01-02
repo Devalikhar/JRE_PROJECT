@@ -1,4 +1,3 @@
-
 const express = require("express");
 
 const router = express.Router();
@@ -11,6 +10,10 @@ const {
   getAllDeliveryCenters,
   createDeliveryManager
 } = require("../controllers/deliveryCenterController");
+
+const {
+  assignOrderToDeliveryCenter
+} = require("../controllers/deliveryAssignmentController");
 
 // Create delivery center
 router.post(
@@ -34,6 +37,14 @@ router.post(
   authMiddleware,
   superAdminMiddleware,
   createDeliveryManager
+);
+
+// Assign order to delivery center
+router.put(
+  "/:orderId/assign",
+  authMiddleware,
+  superAdminMiddleware,
+  assignOrderToDeliveryCenter
 );
 
 module.exports = router;

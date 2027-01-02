@@ -1,0 +1,396 @@
+.delivery-centers-page {
+  padding: 25px;
+  background: #f5f7fb;
+  min-height: 100%;
+  color: #263445;
+}
+
+/* Page Header */
+
+.delivery-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.delivery-page-header h2 {
+  font-size: 25px;
+  margin: 0 0 7px;
+  color: #172b4d;
+}
+
+.delivery-page-header p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.delivery-refresh-btn {
+  background: #fff;
+  border: 1px solid #d8e0ea;
+  color: #263b5e;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delivery-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+
+.delivery-success-message,
+.delivery-error-message {
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.delivery-success-message {
+  background: #e8f7ee;
+  color: #18753c;
+  border: 1px solid #bce6cb;
+}
+
+.delivery-error-message {
+  background: #fff0f0;
+  color: #c62828;
+  border: 1px solid #f3c3c3;
+}
+
+/* Temporary Password */
+
+.temporary-password-box {
+  background: #fff9e9;
+  border: 1px solid #f1d58b;
+  border-radius: 9px;
+  padding: 17px;
+  margin-bottom: 20px;
+}
+
+.temporary-password-box h4 {
+  margin: 0 0 7px;
+  color: #805b00;
+  font-size: 16px;
+}
+
+.temporary-password-box p {
+  margin: 0 0 12px;
+  color: #78642e;
+  font-size: 13px;
+}
+
+.temporary-password-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.temporary-password-value strong {
+  color: #263445;
+  background: #fff;
+  border: 1px dashed #d4b45a;
+  padding: 9px 13px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.temporary-password-value button {
+  background: #e6b82e;
+  color: #252525;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* KPI Cards */
+
+.delivery-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.delivery-kpi-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e7ebf1;
+  box-shadow: 0 2px 8px rgba(20, 40, 70, 0.04);
+}
+
+.delivery-kpi-card span {
+  color: #718096;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.delivery-kpi-card h3 {
+  margin: 10px 0 0;
+  font-size: 27px;
+  color: #173d73;
+}
+
+/* Forms Layout */
+
+.delivery-forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.delivery-form-card,
+.delivery-table-card {
+  background: #fff;
+  border: 1px solid #e7ebf1;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(20, 40, 70, 0.04);
+}
+
+.delivery-section-heading {
+  margin-bottom: 20px;
+}
+
+.delivery-section-heading h3 {
+  margin: 0 0 6px;
+  color: #173d73;
+  font-size: 18px;
+}
+
+.delivery-section-heading p {
+  margin: 0;
+  color: #8491a3;
+  font-size: 13px;
+}
+
+/* Form Fields */
+
+.delivery-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  min-width: 0;
+}
+
+.delivery-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #42526b;
+  margin-bottom: 7px;
+}
+
+.delivery-form-group input,
+.delivery-form-group select {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #263445;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.delivery-form-group input:focus,
+.delivery-form-group select:focus {
+  border-color: #2764a5;
+  box-shadow: 0 0 0 2px rgba(39, 100, 165, 0.1);
+}
+
+.delivery-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.delivery-form-hint {
+  color: #b7791f;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.delivery-primary-btn {
+  width: 100%;
+  background: #174a82;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.delivery-primary-btn:hover {
+  background: #10375f;
+}
+
+.delivery-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.delivery-form-note {
+  font-size: 12px;
+  color: #8491a3;
+  margin: 13px 0 0;
+  line-height: 1.5;
+}
+
+/* Table */
+
+.delivery-table-card {
+  margin-bottom: 20px;
+}
+
+.delivery-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.delivery-centers-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.delivery-centers-table th {
+  background: #f2f5fa;
+  color: #53647b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 14px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.delivery-centers-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+  color: #526176;
+  vertical-align: middle;
+}
+
+.delivery-centers-table td strong {
+  color: #263b5e;
+}
+
+.delivery-manager-email {
+  display: block;
+  margin-top: 5px;
+  color: #8995a5;
+  font-size: 11px;
+}
+
+.delivery-status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.delivery-status-badge.active {
+  background: #e5f6eb;
+  color: #21834a;
+}
+
+.delivery-status-badge.inactive {
+  background: #ffeded;
+  color: #c53d3d;
+}
+
+.delivery-table-message {
+  text-align: center;
+  padding: 25px 10px;
+  color: #8491a3;
+  font-size: 14px;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .delivery-forms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .delivery-centers-page {
+    padding: 15px;
+  }
+
+  .delivery-page-header {
+    align-items: flex-start;
+  }
+
+  .delivery-page-header h2 {
+    font-size: 20px;
+  }
+
+  .delivery-page-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .delivery-refresh-btn {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .delivery-kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .delivery-kpi-card {
+    padding: 15px;
+  }
+
+  .delivery-kpi-card h3 {
+    font-size: 23px;
+  }
+
+  .delivery-form-card,
+  .delivery-table-card {
+    padding: 16px;
+  }
+
+  .delivery-section-heading h3 {
+    font-size: 16px;
+  }
+
+  .delivery-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .temporary-password-value {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .temporary-password-value button {
+    width: 100%;
+  }
+}

@@ -161,8 +161,10 @@ try {
         data.user.role === "superadmin"
       ) {
         navigate("/admin");
+      } else if (data.user.role === "deliveryManager") {
+        navigate("/delivery");
       } else {
-        navigate("/");
+      navigate("/");
       }
     } catch (error) {
       console.error("OTP verification error:", error);

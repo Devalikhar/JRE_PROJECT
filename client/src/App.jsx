@@ -38,8 +38,15 @@ import ManageAdmins from "./pages/ManageAdmins";
 import "./App.css";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import PaymentCancel from "./pages/PaymentCancel";
+import DeliveryCenters from "./admin/DeliveryCenters";
+import DeliveryManagerRoute from "./components/DeliveryManagerRoute";
+import DeliveryLayout from "./delivery/DeliveryLayout";
+import DeliveryDashboard from "./delivery/DeliveryDashboard";
+import DeliveryOrders from "./delivery/DeliveryOrders";
+import DeliveryProfile from "./delivery/DeliveryProfile";
 
 export default function App() {
+  console.log("APP COMPONENT IS RUNNING");
   return (
     <>
       <ScrollToTop />
@@ -114,9 +121,37 @@ export default function App() {
             }
           />
 
-    
+          {/* DELIVERY CENTER MANAGEMENT - SUPERADMIN ONLY */}
+          <Route
+          path="delivery-centers"
+          element={
+          <SuperAdminRoute>
+          <DeliveryCenters />
+          </SuperAdminRoute>
+          }
+        />
 
         </Route>
+
+
+
+
+
+        {/* DELIVERY MANAGER DASHBOARD */}
+        <Route
+        path="/delivery"
+        element={
+        <DeliveryManagerRoute>
+      <DeliveryLayout />
+    </DeliveryManagerRoute>
+  }
+  >
+  <Route index element={<DeliveryDashboard />} />
+  <Route path="orders" element={<DeliveryOrders />} />
+  <Route path="profile" element={<DeliveryProfile />} />
+
+ 
+</Route>
 
         {/* PAGE NOT FOUND */}
         <Route

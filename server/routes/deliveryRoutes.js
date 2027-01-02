@@ -7,7 +7,17 @@ const authorizeRoles = require("../middleware/roleMiddleware");
 const {
   getMyAssignedOrders,
   updateDeliveryStatus,
+  getMyDeliveryProfile,
 } = require("../controllers/deliveryController");
+
+
+// DELIVERY MANAGER: GET MY PROFILE
+router.get(
+  "/my-profile",
+  authMiddleware,
+  authorizeRoles("deliveryManager"),
+  getMyDeliveryProfile
+);
 
 // DELIVERY MANAGER: GET MY ASSIGNED ORDERS
 router.get(

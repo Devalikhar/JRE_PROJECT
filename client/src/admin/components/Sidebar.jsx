@@ -1,119 +1,3 @@
-
-// import { NavLink } from "react-router-dom";
-// import {
-//   LayoutDashboard,
-//   PackagePlus,
-//   Package,
-//   ShoppingBag,
-//   Users,
-//   LogOut,
-//   Store,
-//   X,
-//   ShieldCheck,
-//   Menu
-// } from "lucide-react";
-// import { useState } from "react";
-
-
-// export default function Sidebar({ open, onClose }) {
-//   const user = JSON.parse(localStorage.getItem("user") || "null");
-
-//   const isSuperAdmin = user?.role === "superadmin";
-
-//   const menuItems = [
-//     { name: "Dashboard", path: "/admin", icon: LayoutDashboard, end: true },
-//     { name: "Add Products", path: "/admin/add-product", icon: PackagePlus },
-//     { name: "Manage Products", path: "/admin/products", icon: Package },
-//     { name: "Orders", path: "/admin/orders", icon: ShoppingBag },
-
-//     ...(isSuperAdmin
-//       ? [{ name: "Users", path: "/admin/users", icon: Users }]
-//       : [])
-//   ];
-
-
-//   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-
-//   return (
-//     <>
-    
-//       {open && (
-//         <div className="sidebar-overlay" onClick={onClose}></div>
-//       )}
-
-//       <aside className={`admin-sidebar ${open ? "sidebar-open" : ""}`}>
-//         <div className="sidebar-brand">
-//           <div className="brand-icon">
-//             <Store size={23} />
-//           </div>
-//           <div>
-          
-//             <h2>JRE Admin</h2>
-//             <span>Management Panel</span>
-//           </div>
-//           <button className="sidebar-close" onClick={onClose}>
-//             <X size={20} />
-//           </button>
-//         </div>
-
-//         <div className="sidebar-label">MAIN MENU</div>
-
-//         <nav className="sidebar-menu">
-//           {menuItems.map((item) => {
-//             const Icon = item.icon;
-
-//             return (
-//               <NavLink
-//                 key={item.path}
-//                 to={item.path}
-//                 end={item.end}
-//                 onClick={onClose}
-//                 className={({ isActive }) =>
-//                   isActive ? "sidebar-link active" : "sidebar-link"
-//                 }
-//               >
-//                 <Icon size={19} />
-//                 <span>{item.name}</span>
-//               </NavLink>
-//             );
-//           })}
-
-
-//            {/* Only Super Admin can see this link */}
-//           {isSuperAdmin && (
-//             <NavLink
-//               to="/admin/manage-admins"
-//               onClick={onClose}
-//               className={({ isActive }) =>
-//                 isActive ? "sidebar-link active" : "sidebar-link"
-//               }
-//             >
-//               <ShieldCheck size={19} />
-//               <span>Admin Management</span>
-//             </NavLink>
-//           )}
-//         </nav>
-
-//         <div className="sidebar-bottom">
-//           <button
-//             className="sidebar-link logout-link"
-//             onClick={() => {
-//               localStorage.removeItem("token");
-//               localStorage.removeItem("user");
-//               window.location.href = "/login";
-//             }}
-//           >
-//             <LogOut size={19} />
-//             <span>Logout</span>
-//           </button>
-//         </div>
-//       </aside>
-//     </>
-//   );
-// }
-
-
-
 import { NavLink,useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -136,6 +20,8 @@ export default function Sidebar({ open, onClose,collapsed, onToggleCollapse }) {
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const isSuperAdmin = user?.role === "superadmin";
+  console.log("SIDEBAR USER:", user);
+console.log("IS SUPER ADMIN:", isSuperAdmin);
   const navigate = useNavigate();
 
   const menuItems = [
@@ -162,6 +48,11 @@ export default function Sidebar({ open, onClose,collapsed, onToggleCollapse }) {
     },
     ...(isSuperAdmin
       ? [
+          {
+        name: "Delivery Centers",
+        path: "/admin/delivery-centers",
+        icon: Store
+      },
           {
             name: "Users",
             path: "/admin/users",
